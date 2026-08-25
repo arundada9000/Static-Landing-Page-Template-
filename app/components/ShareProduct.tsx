@@ -117,10 +117,10 @@ export default function ShareProduct({ productTitle, productUrl }: ShareProductP
     <div className="relative inline-block w-full sm:w-auto" ref={dropdownRef}>
       <button
         onClick={handleShare}
-        className="w-12 h-12 sm:w-12 sm:h-12 w-full h-[46px] flex items-center justify-center text-stone-600 bg-stone-100 rounded-xl sm:rounded-2xl border border-stone-200/60 shadow-sm transition-all hover:bg-stone-200 hover:text-stone-900 active:scale-95 cursor-pointer"
+        className="w-12 h-12 flex items-center justify-center text-stone-600 bg-stone-100 rounded-xl sm:rounded-2xl border border-stone-200/60 shadow-sm transition-all hover:bg-stone-200 hover:text-stone-900 active:scale-95 cursor-pointer"
         aria-label="Share product"
       >
-        <Share2 className="w-5 h-5 sm:w-5 sm:h-5 w-4 h-4" />
+        <Share2 className="w-5 h-5" />
       </button>
 
       <AnimatePresence>

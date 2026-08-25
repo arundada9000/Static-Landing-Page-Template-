@@ -15,87 +15,31 @@ function WhatsAppIcon() {
 }
 
 export default function CTA() {
-  // Clean the phone number for WhatsApp wa.me API (must be digits only)
   const cleanWhatsAppNumber = siteConfig.contact.whatsapp.replace(/\D/g, "");
-  
-  const whatsappHref = `https://wa.me/${cleanWhatsAppNumber}?text=${encodeURIComponent(
-    `Hi! I want to order from ${siteConfig.name}`
-  )}`;
+  const whatsappHref = `https://wa.me/${cleanWhatsAppNumber}?text=${encodeURIComponent(`Hi! I want to order from ${siteConfig.name}`)}`;
   const callHref = `tel:${siteConfig.contact.phone.replace(/\D/g, "")}`;
 
   return (
-    <section
-      className="py-24 lg:py-32 relative overflow-hidden"
-      style={{ backgroundColor: "var(--color-primary-dark)" }}
-    >
-      {/* Decorative glows */}
-      <div
-        className="absolute -top-32 -left-32 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-40"
-        style={{ backgroundColor: "var(--color-primary)" }}
-      />
-      <div
-        className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-25"
-        style={{ backgroundColor: "var(--color-primary-light)" }}
-      />
+    <section className="py-24 lg:py-32 relative overflow-hidden" style={{ backgroundColor: "var(--color-primary-dark)" }}>
+      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-40" style={{ backgroundColor: "var(--color-primary)" }} />
+      <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-25" style={{ backgroundColor: "var(--color-primary-light)" }} />
 
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.95, y: 30 }}
-        whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.7 }}
-        className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white"
-      >
-        {/* Badge */}
-        <span
-          className="inline-block text-xs font-bold tracking-widest uppercase mb-6 px-3 py-1 rounded-full border border-white/20"
-          style={{ color: "var(--color-accent)", backgroundColor: "rgba(255,255,255,0.08)" }}
-        >
-          {ctaContent.badge}
-        </span>
-
+      <motion.div initial={{ opacity: 0, scale: 0.95, y: 30 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={{ duration: 0.7 }} className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
         <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
           {ctaContent.headlineStart}{" "}
-          <span
-            className="text-transparent bg-clip-text"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, var(--color-accent-light), var(--color-accent))",
-            }}
-          >
-            {ctaContent.headlineHighlight}
-          </span>
+          <span className="text-white">{ctaContent.headlineHighlight}</span>
         </h2>
-
-        <p className="text-white/70 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
-          {ctaContent.subheadline}
-        </p>
-
+        <p className="text-white/70 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">{ctaContent.subheadline}</p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          {/* WhatsApp */}
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 bg-[#25D366] hover:bg-[#1da851] text-white px-8 py-4 rounded-full font-bold text-base transition-all duration-300 shadow-xl active:scale-95 w-full sm:w-auto justify-center"
-          >
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 bg-[#25D366] hover:bg-[#1da851] text-white px-8 py-4 rounded-full font-bold text-base transition-all duration-300 shadow-xl ios-magnetic w-full sm:w-auto justify-center">
             <WhatsAppIcon />
             {ctaContent.whatsappBtnLabel}
           </a>
-
-          {/* Shop */}
-          <Link
-            href={ctaContent.storeBtnHref}
-            className="flex items-center gap-3 text-white border border-white/30 bg-white/10 hover:bg-white/20 px-8 py-4 rounded-full font-bold text-base transition-all duration-300 active:scale-95 w-full sm:w-auto justify-center backdrop-blur-sm"
-          >
+          <Link href={ctaContent.storeBtnHref} className="flex items-center gap-3 text-white border border-white/30 bg-white/10 hover:bg-white/20 px-8 py-4 rounded-full font-bold text-base transition-all duration-300 ios-press w-full sm:w-auto justify-center backdrop-blur-sm">
             <ShoppingBag className="w-5 h-5" />
             {ctaContent.storeBtnLabel}
           </Link>
-
-          {/* Call */}
-          <a
-            href={callHref}
-            className="flex items-center gap-3 text-white border border-white/30 bg-white/10 hover:bg-white/20 px-8 py-4 rounded-full font-bold text-base transition-all duration-300 active:scale-95 w-full sm:w-auto justify-center backdrop-blur-sm"
-          >
+          <a href={callHref} className="flex items-center gap-3 text-white border border-white/30 bg-white/10 hover:bg-white/20 px-8 py-4 rounded-full font-bold text-base transition-all duration-300 ios-press w-full sm:w-auto justify-center backdrop-blur-sm">
             <Phone className="w-5 h-5" />
             {ctaContent.callBtnLabel}
           </a>

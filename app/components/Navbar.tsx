@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -13,13 +13,15 @@ import {
   Menu,
   X,
   Star,
-  Settings,
   Heart,
+  Palette,
+  Check,
 } from "lucide-react";
 import { siteConfig, navLinks } from "@/config/site";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
+import { useTheme, themes } from "../context/ThemeContext";
 
 const mobileLinks = [
   { label: "Home", href: "/", icon: Home },
@@ -42,10 +44,14 @@ const sidebarLinks = [
 export default function Navbar() {
   const { openCart, totalItems } = useCart();
   const { wishlist } = useWishlist();
+  const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
+  const pressTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const themeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -121,26 +127,42 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   };
 
+  useEffect(() => {
+    return () => {
+      if (pressTimerRef.current) {
+        clearTimeout(pressTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!themeOpen) return;
+    const handleClick = (e: MouseEvent) => {
+      if (themeRef.current && !themeRef.current.contains(e.target as Node)) {
+        setThemeOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [themeOpen]);
+
   return (
     <>
-      {/* Desktop floating pill / Mobile top bar */}
-      <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:top-5 md:left-1/2 md:-translate-x-1/2 md:w-[95%] lg:w-[90%] md:max-w-6xl md:rounded-full ${
+      {/* Top Navbar */}
+      <nav
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 md:top-4 md:left-1/2 md:-translate-x-1/2 md:w-[95%] lg:w-[92%] md:max-w-6xl ${
           scrolled
-            ? "bg-white/90 backdrop-blur-xl shadow-lg border-b md:border border-stone-200/50"
-            : "bg-white/70 md:bg-white/80 backdrop-blur-md md:shadow-md border-b md:border border-transparent md:border-stone-100"
+            ? "md:rounded-full md:shadow-[0_4px_40px_rgba(0,0,0,0.08)] bg-white/95 backdrop-blur-xl border-b md:border border-stone-200/80"
+            : "bg-white border-b md:border border-stone-100 md:shadow-[0_2px_12px_rgba(0,0,0,0.04)] md:rounded-full"
         }`}
       >
         <div className="px-4 sm:px-6 md:px-5 lg:px-6">
-          <div className="flex items-center justify-between h-16 md:h-[70px] gap-4">
+          <div className="flex items-center justify-between h-16 md:h-[68px] gap-4">
             {/* Logo */}
             <Link
               href="/"
               onClick={(e) => handleLinkClick(e, "/")}
-              className="flex items-center gap-3 group shrink-0"
+              className="flex items-center gap-3 group shrink-0 ios-press"
             >
               {siteConfig.logoSrc ? (
                 <div className="relative w-10 h-10 md:w-11 md:h-11">
@@ -155,17 +177,14 @@ export default function Navbar() {
                 </div>
               ) : (
                 <div
-                  className="w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center font-extrabold text-lg text-white shadow-lg group-hover:shadow-primary/40 transition-all duration-300"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))",
-                  }}
+                  className="w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center font-extrabold text-lg text-white"
+                  style={{ backgroundColor: "var(--color-primary)" }}
                 >
                   {siteConfig.name.charAt(0)}
                 </div>
               )}
               <div className="hidden sm:block leading-none">
-                <span className="font-extrabold text-base lg:text-lg text-stone-900 block transition-colors">
+                <span className="font-extrabold text-base lg:text-lg text-stone-900 block">
                   {siteConfig.name}
                 </span>
                 <span
@@ -179,7 +198,7 @@ export default function Navbar() {
 
             {/* Desktop Links */}
             <div className="hidden xl:flex flex-1 justify-center items-center">
-              <div className="flex items-center gap-2 lg:gap-3 bg-stone-100/50 rounded-full p-1.5 border border-stone-200/50 shadow-inner">
+              <div className="flex items-center gap-0.5 bg-stone-100/80 rounded-full p-1">
                 {navLinks.map((link) => {
                   const isActive = getIsActive(link.href);
                   return (
@@ -187,12 +206,11 @@ export default function Navbar() {
                       key={link.href}
                       href={link.href}
                       onClick={(e) => handleLinkClick(e, link.href)}
-                      className={`px-4 lg:px-5 py-2 rounded-full text-sm font-bold transition-all duration-300 ease-out select-none ${
+                      className={`relative px-4 lg:px-5 py-2 rounded-full text-sm font-bold transition-all duration-200 select-none ${
                         isActive
-                          ? "bg-white shadow-sm ring-1 ring-black/5 scale-[1.02]"
-                          : "text-stone-500 hover:text-stone-900 hover:bg-black/5 hover:scale-[1.02]"
+                          ? "text-stone-900 bg-white shadow-[0_1px_4px_rgba(0,0,0,0.08)]"
+                          : "text-stone-500 hover:text-stone-800"
                       }`}
-                      style={isActive ? { color: "var(--color-primary)" } : {}}
                     >
                       {link.label}
                     </Link>
@@ -206,42 +224,80 @@ export default function Navbar() {
               {/* Shop Now CTA */}
               <Link
                 href="/shop"
-                className="hidden xl:flex items-center gap-2 text-white px-5 lg:px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 active:scale-95 group"
-                style={{
-                  background:
-                    "linear-gradient(to right, var(--color-primary), var(--color-primary-dark))",
-                  boxShadow:
-                    "0 4px 20px color-mix(in srgb, var(--color-primary) 35%, transparent)",
-                }}
+                className="hidden xl:flex items-center gap-2 text-white px-5 lg:px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 group"
+                style={{ backgroundColor: "var(--color-primary)" }}
               >
                 <ShoppingBag className="w-4 h-4 group-hover:-rotate-12 transition-transform duration-300" />
-                <span className=" whitespace-nowrap">Shop Now</span>
+                <span className="whitespace-nowrap">Shop Now</span>
               </Link>
 
-              {/* Wishlist Link */}
+              {/* Theme Picker */}
+              <div ref={themeRef} className="relative">
+                <button
+                  onClick={() => setThemeOpen(!themeOpen)}
+                  className="p-2.5 text-stone-500 hover:bg-stone-100/80 rounded-full transition-all duration-200 ios-press flex items-center justify-center cursor-pointer"
+                  aria-label="Change theme"
+                >
+                  <Palette className="w-5 h-5 sm:w-[22px] sm:h-[22px]" style={{ color: theme.primary }} />
+                </button>
+                <AnimatePresence>
+                  {themeOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute top-full right-0 mt-2 bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-stone-200/80 p-3 w-[170px] z-50"
+                    >
+                      <p className="text-[10px] font-bold text-stone-400 uppercase tracking-widest px-2 mb-2">Theme</p>
+                      <div className="space-y-0.5">
+                        {themes.map((t) => (
+                          <button
+                            key={t.id}
+                            onClick={() => { setTheme(t.id); setThemeOpen(false); }}
+                            className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                              theme.id === t.id
+                                ? "bg-stone-100 text-stone-900"
+                                : "text-stone-600 hover:bg-stone-50"
+                            }`}
+                          >
+                            <div
+                              className="w-4 h-4 rounded-full shrink-0 border-2 border-white shadow-sm"
+                              style={{ backgroundColor: t.primary }}
+                            />
+                            <span className="flex-1 text-left">{t.name}</span>
+                            {theme.id === t.id && <Check className="w-3.5 h-3.5" style={{ color: t.primary }} />}
+                          </button>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Wishlist */}
               <Link
                 href="/wishlist"
-                className="relative p-2 text-stone-600 hover:text-rose-500 hover:bg-rose-50 rounded-full transition-colors active:scale-95 flex items-center justify-center"
+                className="relative p-2.5 text-stone-500 hover:text-rose-500 hover:bg-rose-50/80 rounded-full transition-all duration-200 ios-press flex items-center justify-center"
                 aria-label="View Wishlist"
               >
-                <Heart className="w-5 h-5 sm:w-6 sm:h-6" />
+                <Heart className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
                 {wishlist.length > 0 && (
-                  <span className="absolute top-0 right-0 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center rounded-full shadow-sm">
+                  <span className="absolute -top-0.5 -right-0.5 w-[18px] h-[18px] bg-rose-500 text-white text-[9px] font-black flex items-center justify-center rounded-full shadow-sm">
                     {wishlist.length}
                   </span>
                 )}
               </Link>
 
-              {/* Cart Button */}
+              {/* Cart */}
               <button
                 onClick={openCart}
-                className="relative p-2 text-stone-600 hover:bg-stone-100 rounded-full transition-colors active:scale-95 flex items-center justify-center cursor-pointer"
-                style={{ ["--tw-text-opacity" as string]: "1" }}
+                className="relative p-2.5 text-stone-500 hover:bg-stone-100/80 rounded-full transition-all duration-200 ios-press flex items-center justify-center cursor-pointer"
                 aria-label="Open Cart"
               >
-                <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" />
+                <ShoppingBag className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
                 {totalItems > 0 && (
-                  <span className="absolute top-0 right-0 w-4 h-4 bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center rounded-full shadow-sm">
+                  <span className="absolute -top-0.5 -right-0.5 w-[18px] h-[18px] bg-rose-500 text-white text-[9px] font-black flex items-center justify-center rounded-full shadow-sm">
                     {totalItems}
                   </span>
                 )}
@@ -249,7 +305,7 @@ export default function Navbar() {
 
               {/* Mobile Hamburger */}
               <button
-                className="xl:hidden p-2 text-stone-600 hover:bg-stone-100 rounded-full transition-colors active:scale-95 flex items-center justify-center cursor-pointer"
+                className="xl:hidden p-2.5 text-stone-500 hover:bg-stone-100/80 rounded-full transition-all duration-200 ios-press flex items-center justify-center cursor-pointer"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label="Toggle menu"
               >
@@ -262,71 +318,99 @@ export default function Navbar() {
             </div>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
       {/* Mobile Fullscreen Overlay */}
-      <div
-        className={`xl:hidden fixed inset-0 z-40 bg-white/95 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          mobileMenuOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <div
-          className={` pt-24 px-6 space-y-3 transition-transform duration-500 delay-75 ${
-            mobileMenuOpen ? "translate-y-0" : "translate-y-8"
-          }`}
-        >
-          {sidebarLinks.map((link) => {
-            const isActive = getIsActive(link.href);
-            const Icon = link.icon;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={(e) => handleLinkClick(e, link.href)}
-                className="flex items-center gap-4 text-2xl font-extrabold pb-4 border-b border-stone-100 transition-colors text-stone-700 hover:text-stone-900 group"
-                style={isActive ? { color: "var(--color-primary)" } : {}}
-              >
-                <div
-                  className={`p-2 rounded-xl transition-colors ${isActive ? "bg-[var(--color-primary)]/10" : "bg-stone-50 group-hover:bg-stone-100"}`}
-                >
-                  <Icon
-                    className="w-6 h-6"
-                    style={isActive ? { color: "var(--color-primary)" } : {}}
-                  />
-                </div>
-                {link.label}
-              </Link>
-            );
-          })}
-          <div className="pt-6 pb-24">
-            <Link
-              href="/shop"
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="xl:hidden fixed inset-0 z-40 bg-stone-900/30 backdrop-blur-sm"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 text-white px-6 py-4 rounded-full font-bold w-full text-lg shadow-lg active:scale-95 transition-all"
-              style={{ background: "var(--color-primary)" }}
+            />
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="xl:hidden fixed top-0 right-0 z-40 w-[85%] max-w-sm h-full bg-white shadow-2xl flex flex-col"
             >
-              <ShoppingBag className="w-5 h-5" />
-              Visit Shop
-            </Link>
-          </div>
-        </div>
-      </div>
+              <div className="flex items-center justify-between px-6 pt-6 pb-4">
+                <h2 className="text-xl font-extrabold text-stone-900">Menu</h2>
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 -mr-2 text-stone-400 hover:bg-stone-100 rounded-full transition-all ios-press cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto px-4">
+                <div className="space-y-1">
+                  {sidebarLinks.map((link) => {
+                    const isActive = getIsActive(link.href);
+                    const Icon = link.icon;
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={(e) => handleLinkClick(e, link.href)}
+                        className={`flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-200 ios-press group ${
+                          isActive
+                            ? "bg-[var(--color-primary)]/10"
+                            : "hover:bg-stone-50"
+                        }`}
+                      >
+                        <div
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 ${
+                            isActive
+                              ? "bg-[var(--color-primary)] text-white shadow-md"
+                              : "bg-stone-100 text-stone-500 group-hover:bg-stone-200"
+                          }`}
+                        >
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span
+                          className={`text-base font-bold transition-colors ${
+                            isActive ? "text-[var(--color-primary)]" : "text-stone-700 group-hover:text-stone-900"
+                          }`}
+                        >
+                          {link.label}
+                        </span>
+                        {link.label === "Wishlist" && wishlist.length > 0 && (
+                          <span className="ml-auto px-2 py-0.5 bg-rose-100 text-rose-600 text-[10px] font-bold rounded-full">
+                            {wishlist.length}
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="p-6 pb-8 border-t border-stone-100">
+                <Link
+                  href="/shop"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 text-white px-6 py-4 rounded-2xl font-extrabold w-full text-base shadow-lg ios-press-deep transition-all"
+                  style={{ backgroundColor: "var(--color-primary)" }}
+                >
+                  <ShoppingBag className="w-5 h-5" />
+                  Visit Shop
+                </Link>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* Mobile Bottom Tab Bar */}
-      <motion.div
-        initial={{ y: 100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{
-          duration: 0.8,
-          type: "spring",
-          stiffness: 100,
-          delay: 0.3,
-        }}
-        className="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl border-t border-stone-200/60 z-50 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
-      >
-        <div className="flex items-center justify-around px-2 h-[68px]">
+      <div className="md:hidden fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-xl border-t border-stone-200/80 z-50 pb-safe shadow-[0_-2px_20px_rgba(0,0,0,0.04)]">
+        <div className="flex items-center justify-around px-2 h-[60px]">
           {mobileLinks.map((link) => {
             const isActive = getIsActive(link.href);
             const Icon = link.icon;
@@ -334,43 +418,43 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="flex flex-col items-center justify-center w-[20%] pt-1 pb-1 relative group"
+                className="flex flex-col items-center justify-center w-[20%] relative group"
                 onClick={(e) => handleLinkClick(e, link.href)}
               >
-                {isActive && (
-                  <div
-                    className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1 rounded-b-full shadow-md transition-all duration-300"
-                    style={{ backgroundColor: "var(--color-primary)" }}
-                  />
-                )}
                 <div
-                  className={`p-1.5 rounded-xl transition-all duration-300 ease-out ${
+                  className={`p-1.5 rounded-xl transition-all duration-200 ${
                     isActive
-                      ? "scale-110 mb-0.5"
-                      : "text-stone-500 group-hover:text-stone-800 group-hover:scale-105 group-hover:bg-black/5"
+                      ? "scale-105"
+                      : "text-stone-500 group-hover:text-stone-800 group-hover:scale-105"
                   }`}
                 >
                   <Icon
-                    className="w-[22px] h-[22px] transition-colors duration-300"
+                    className="w-[22px] h-[22px] transition-colors duration-200"
                     style={isActive ? { color: "var(--color-primary)" } : {}}
-                    strokeWidth={isActive ? 2.5 : 2}
+                    strokeWidth={isActive ? 2.5 : 1.8}
                   />
                 </div>
                 <span
-                  className={`text-[10px] font-bold tracking-tight transition-all duration-300 ${
+                  className={`text-[10px] font-bold tracking-tight transition-all duration-200 ${
                     isActive
-                      ? "translate-y-0"
-                      : "text-stone-500 -translate-y-0.5"
+                      ? ""
+                      : "text-stone-500"
                   }`}
                   style={isActive ? { color: "var(--color-primary)" } : {}}
                 >
                   {link.label}
                 </span>
+                {isActive && (
+                  <div
+                    className="absolute -top-0.5 w-5 h-[3px] rounded-full"
+                    style={{ backgroundColor: "var(--color-primary)" }}
+                  />
+                )}
               </Link>
             );
           })}
         </div>
-      </motion.div>
+      </div>
     </>
   );
 }

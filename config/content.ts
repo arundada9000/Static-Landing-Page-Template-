@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  CONTENT CONFIGURATION — Edit this file to update all
+ *  CONTENT CONFIGURATION - Edit this file to update all
  *  page copy, images, features, and section text without
  *  touching any React component files.
  * ============================================================
@@ -27,10 +27,7 @@ import {
 // ─── Hero Section ────────────────────────────────────────────────────────────
 
 export const heroContent = {
-  /** Small badge text at top of hero */
-  badge: "Premium Quality | Free Worldwide Shipping",
-
-  /** Headline (3 parts — middle is highlighted with gradient) */
+  /** Headline (3 parts - middle is highlighted) */
   headlineStart: "The Future of",
   headlineHighlight: "Premium",
   headlineEnd: "Craftsmanship",
@@ -52,9 +49,6 @@ export const heroContent = {
 // ─── About / Brand Story Section ───────────────────────────────────────────
 
 export const aboutContent = {
-  /** Small badge label */
-  badge: "Our Story",
-
   /** Headline */
   headlineStart: "Passion Meets",
   headlineHighlight: "Precision",
@@ -63,7 +57,7 @@ export const aboutContent = {
   body1:
     "At THE SHOP, we believe every great product starts with an uncompromising vision. Our team of artisans and engineers collaborate to create goods that truly stand apart from the rest.",
   body2:
-    "Every piece we craft goes through a meticulous multi-stage process — blending best-in-class materials with decades of expertise to deliver an experience that exceeds every expectation.",
+    "Every piece we craft goes through a meticulous multi-stage process, blending best-in-class materials with decades of expertise to deliver an experience that exceeds every expectation.",
 
   /** Circular badge */
   badgeValue: "100%",
@@ -129,12 +123,11 @@ export interface Benefit {
 }
 
 export const benefitsContent = {
-  badge: "Why Choose THE SHOP?",
   headlineStart: "Designed to",
   headlineHighlight: "Elevate",
   headlineEnd: "Your Life",
   subheadline:
-    "THE SHOP products are crafted to seamlessly integrate into your world — delivering quality you can see, feel, and trust every single day.",
+    "THE SHOP products are crafted to seamlessly integrate into your world, delivering quality you can see, feel, and trust every single day.",
 
   /** Side image */
   benefitsImage:
@@ -153,7 +146,7 @@ export const benefitsContent = {
 export const benefits: Benefit[] = [
   {
     title: "Unmatched Durability",
-    desc: "Engineered with premium materials that outlast the competition — built to be a lifetime investment.",
+    desc: "Engineered with premium materials that outlast the competition, built to be a lifetime investment.",
     Icon: Shield,
   },
   {
@@ -163,7 +156,7 @@ export const benefits: Benefit[] = [
   },
   {
     title: "Peak Performance",
-    desc: "Every detail is optimized for performance — nothing is left to chance or compromise.",
+    desc: "Every detail is optimized for performance, nothing is left to chance or compromise.",
     Icon: Gauge,
   },
   {
@@ -189,7 +182,6 @@ export interface ProcessStep {
 }
 
 export const processContent = {
-  badge: "How We Do It",
   headline: "THE SHOP Process",
   subheadline:
     "A meticulous, end-to-end journey that transforms the finest raw materials into products you will treasure for a lifetime.",
@@ -213,7 +205,7 @@ export const processSteps: ProcessStep[] = [
   {
     num: "03",
     title: "Expert Crafting",
-    desc: "Skilled artisans bring each design to life with precision — every component assembled with care and expertise.",
+    desc: "Skilled artisans bring each design to life with precision, every component assembled with care and expertise.",
     img: "https://images.unsplash.com/photo-1671726805768-575f88de945a?w=800&q=80",
     Icon: Zap,
   },
@@ -229,7 +221,6 @@ export const processSteps: ProcessStep[] = [
 // ─── CTA Section ─────────────────────────────────────────────────────────────
 
 export const ctaContent = {
-  badge: "Ready to Experience THE SHOP?",
   headlineStart: "Elevate Your",
   headlineHighlight: "Everyday",
   subheadline:
@@ -263,7 +254,6 @@ export interface FAQItem {
 }
 
 export const faqContent = {
-  badge: "Got Questions?",
   headlineStart: "Frequently Asked",
   headlineHighlight: "Questions",
   subheadline:

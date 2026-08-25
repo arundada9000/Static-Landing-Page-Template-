@@ -217,7 +217,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     lines.push("");
     
     if (isPaid) {
-      lines.push("✅ *PAYMENT STATUS: PAID VIA QR*");
+      lines.push("*PAYMENT STATUS: PAID VIA QR*");
       lines.push("I have submitted my payment via the QR code. Please verify my transaction.");
     } else {
       lines.push("Please let me know how to proceed with payment. Thank you!");

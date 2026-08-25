@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  SITE CONFIGURATION — Edit this file to rebrand the site
+ *  SITE CONFIGURATION - Edit this file to rebrand the site
  *  for a new client. No other files need to be touched for
  *  basic branding changes.
  * ============================================================
@@ -25,7 +25,7 @@ export const siteConfig = {
   /** Open Graph / Twitter card image (place in /public/images/) */
   ogImage: "/images/og-image.png",
 
-  /** Logo — use a circular image at /public/images/circular-logo.png
+  /** Logo - use a circular image at /public/images/circular-logo.png
    *  OR set to null to render the text monogram logo instead */
   logoSrc: "/images/SajiloDigital.png" as string | null,
 
@@ -37,9 +37,9 @@ export const siteConfig = {
     "high quality craftsmanship",
     "innovative design",
     "premium lifestyle",
-    "Sajilo Digital",
-    "Template Ecommerce",
     "ecommerce",
+    "online store",
+    "shop online",
   ],
 
   /** Contact information */
@@ -57,7 +57,7 @@ export const siteConfig = {
     instagram: "https://instagram.com/arundada9000",
     youtube: "https://youtube.com/@arundada9000",
     linkedin: "https://linkedin.com/arundada9000",
-    twitter: "https://youtube.com/@arundada9000",
+    twitter: "https://x.com/arundada9000",
     tiktok: "https://tiktok.com/@arundada9000",
   },
 

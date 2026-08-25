@@ -15,24 +15,9 @@ export default function Trust() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group flex flex-col items-center text-center p-5 rounded-2xl border border-stone-200 transition-all duration-300 cursor-default hover:-translate-y-1 hover:shadow-md"
-              style={{
-                ["--hover-bg" as string]: "var(--color-primary-50)",
-                ["--hover-border" as string]: "var(--color-primary-100)",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLDivElement).style.backgroundColor = "var(--color-primary-50)";
-                (e.currentTarget as HTMLDivElement).style.borderColor = "var(--color-primary-100)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLDivElement).style.backgroundColor = "";
-                (e.currentTarget as HTMLDivElement).style.borderColor = "";
-              }}
+              className="group flex flex-col items-center text-center p-5 rounded-2xl border border-stone-200 transition-all duration-300 cursor-default hover:bg-[var(--color-primary-50)] hover:border-[var(--color-primary-100)] hover:-translate-y-1 hover:shadow-md"
             >
-              <div
-                className="w-12 h-12 flex items-center justify-center rounded-xl mb-4 transition-colors"
-                style={{ backgroundColor: "var(--color-primary-50)" }}
-              >
+              <div className="w-12 h-12 flex items-center justify-center rounded-xl mb-4 transition-colors" style={{ backgroundColor: "var(--color-primary-50)" }}>
                 <Icon className="w-6 h-6" style={{ color: "var(--color-primary)" }} />
               </div>
               <h3 className="font-bold text-stone-900 text-sm leading-tight mb-1">{title}</h3>

@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  SHOP PRODUCT CATALOG — allProducts.ts
+ *  SHOP PRODUCT CATALOG - allProducts.ts
  *  Add / edit products here. The UI (listing card, detail page,
  *  cart drawer, and WhatsApp message) all update automatically.
  * ============================================================
@@ -9,7 +9,7 @@
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 export interface ProductOption {
-  /** Machine-readable key — used as the key in selectedOptions state  */
+   /** Machine-readable key - used as the key in selectedOptions state  */
   id: string;
   /** Human-readable label shown above the picker (e.g. "Size", "Color") */
   name: string;
@@ -34,7 +34,7 @@ export interface ShopProduct {
   category: string;
   /** Optional extra tags shown as small chips */
   tags?: string[];
-  /** Optional badge on the card — "Bestseller" | "New" | "Sale" | "Limited" | string */
+   /** Optional badge on the card - "Bestseller" | "New" | "Sale" | "Limited" | string */
   badge?: string;
   /** Bullet-point features shown on the detail page */
   features?: string[];
@@ -54,7 +54,7 @@ export interface ShopProduct {
   active?: boolean;
 }
 
-// ─── Currency symbol — change once here to match your client ─────────────────
+// ─── Currency symbol - change once here to match your client ─────────────────
 export const CURRENCY = "NPR ";
 
 // ─── Helper to format a price ────────────────────────────────────────────────
@@ -72,7 +72,7 @@ export const shopCategories = [
 ];
 
 // ─── Products Data ─────────────────────────────────────────────────────────────
-// Add a new product object to this array — the rest of the UI handles itself.
+// Add a new product object to this array, the rest of the UI handles itself.
 
 const rawProducts: ShopProduct[] = [
   //Haha
@@ -81,9 +81,9 @@ const rawProducts: ShopProduct[] = [
     id: "eternity-solitaire-ring111",
     name: "The Ring I Couldn't Stop Thinking About (You)",
     shortDescription:
-      "If forever had a shape… I think it might look like this.",
+      "If forever had a shape... I think it might look like this.",
     longDescription:
-      "I kept coming back to this. Not because it's perfect… but because it felt right. Like the kind of thing you don’t question once you feel it. A single diamond, steady and certain—like the way you somehow became part of my every day without me even realizing when it started. If I ever had to choose something that meant ‘stay’… it would be this.",
+      "I kept coming back to this. Not because it's perfect... but because it felt right. Like the kind of thing you don’t question once you feel it. A single diamond, steady and certain,like the way you somehow became part of my every day without me even realizing when it started. If I ever had to choose something that meant ‘stay’... it would be this.",
     price: 125000,
     originalPrice: 149000,
     images: [
@@ -95,16 +95,16 @@ const rawProducts: ShopProduct[] = [
     badge: "Only One That Matters",
     tags: ["Forever", "You", "Always"],
     features: [
-      "A diamond that refuses to be ignored… like my thoughts of you",
-      "Set in something strong… because this feeling isn’t temporary",
-      "Made to last a lifetime… or whatever forever means to us",
-      "Feels right the moment you put it on… just like you did",
-      "Comes in a box… waiting for a moment I keep imagining",
+      "A diamond that refuses to be ignored... like my thoughts of you",
+      "Set in something strong... because this feeling isn’t temporary",
+      "Made to last a lifetime... or whatever forever means to us",
+      "Feels right the moment you put it on... just like you did",
+      "Comes in a box... waiting for a moment I keep imagining",
     ],
     options: [
       {
         id: "ring_size",
-        name: "If This Were Yours…",
+        name: "If This Were Yours...",
         choices: ["Perfect Fit", "Just Right", "Exactly You", "Meant To Be"],
       },
       {
@@ -125,9 +125,9 @@ const rawProducts: ShopProduct[] = [
     id: "forever-bloom-bouquet111",
     name: "The Flowers I Wish I Could Hand You Right Now",
     shortDescription:
-      "Because sometimes words don’t come out right… but this might.",
+      "Because sometimes words don’t come out right... but this might.",
     longDescription:
-      "If I stood in front of you right now, I think I’d still struggle to say everything I feel. So maybe I’d just give you these instead. Roses—because every cliché suddenly makes sense when it’s you. Every petal feels like something I never said out loud.",
+      "If I stood in front of you right now, I think I’d still struggle to say everything I feel. So maybe I’d just give you these instead. Roses,because every cliché suddenly makes sense when it’s you. Every petal feels like something I never said out loud.",
     price: 7800,
     originalPrice: 9200,
     images: [
@@ -141,10 +141,10 @@ const rawProducts: ShopProduct[] = [
     badge: "For You. Only You.",
     tags: ["Love", "Too Much", "Still Not Enough"],
     features: [
-      "Roses… because somehow they finally make sense",
+      "Roses... because somehow they finally make sense",
       "Each one feels like a sentence I couldn’t say",
-      "Soft, but impossible to ignore… like you",
-      "Meant to be held… even if just for a moment",
+      "Soft, but impossible to ignore... like you",
+      "Meant to be held... even if just for a moment",
     ],
     options: [
       {
@@ -159,7 +159,7 @@ const rawProducts: ShopProduct[] = [
       },
       {
         id: "ribbon",
-        name: "If I Wrapped This For You…",
+        name: "If I Wrapped This For You...",
         choices: ["Soft Like You", "Deep Like This Feeling", "Gentle Like Us"],
       },
     ],
@@ -169,9 +169,9 @@ const rawProducts: ShopProduct[] = [
   {
     id: "memory-lane-photo-album111",
     name: "All The Moments I Didn’t Realize I Was Falling",
-    shortDescription: "Somewhere in here… is when you became everything.",
+    shortDescription: "Somewhere in here... is when you became everything.",
     longDescription:
-      "I wish I could go back and point to the exact moment it happened. The exact second you became more than just ‘someone.’ But I can’t. It’s scattered across a hundred small memories—laughs, conversations, silences. This holds moments… but what it really holds is you slowly becoming my favorite part of everything.",
+      "I wish I could go back and point to the exact moment it happened. The exact second you became more than just ‘someone.’ But I can’t. It’s scattered across a hundred small memories,laughs, conversations, silences. This holds moments... but what it really holds is you slowly becoming my favorite part of everything.",
     price: 8900,
     images: [
       "https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80",
@@ -183,13 +183,13 @@ const rawProducts: ShopProduct[] = [
     features: [
       "Pages for every moment I keep replaying",
       "A place where ‘us’ quietly started",
-      "Something I didn’t plan… but wouldn’t change",
-      "Holds more than photos… holds everything I feel",
+      "Something I didn’t plan... but wouldn’t change",
+      "Holds more than photos... holds everything I feel",
     ],
     options: [
       {
         id: "cover_color",
-        name: "If This Had A Feeling…",
+        name: "If This Had A Feeling...",
         choices: ["Warm", "Deep", "Calm", "Yours"],
       },
       {
@@ -209,9 +209,9 @@ const rawProducts: ShopProduct[] = [
   {
     id: "romantic-getaway-hamper111",
     name: "The Night I Imagine With You",
-    shortDescription: "Just one night… where I finally say it.",
+    shortDescription: "Just one night... where I finally say it.",
     longDescription:
-      "I’ve thought about this more than I should admit. A quiet night, nothing loud, nothing complicated. Just us, a soft light, something sweet… and the kind of silence where everything finally makes sense. This isn’t really a gift. It’s a moment I keep replaying in my head.",
+      "I’ve thought about this more than I should admit. A quiet night, nothing loud, nothing complicated. Just us, a soft light, something sweet... and the kind of silence where everything finally makes sense. This isn’t really a gift. It’s a moment I keep replaying in my head.",
     price: 12500,
     originalPrice: 15900,
     images: [
@@ -224,15 +224,15 @@ const rawProducts: ShopProduct[] = [
     badge: "This Night Matters",
     tags: ["Tonight", "Us", "Say It"],
     features: [
-      "Something to share… because I don’t want this alone",
-      "A soft glow… for a softer moment",
-      "Sweet things… because you are",
-      "Two glasses… because it was never meant for one",
+      "Something to share... because I don’t want this alone",
+      "A soft glow... for a softer moment",
+      "Sweet things... because you are",
+      "Two glasses... because it was never meant for one",
     ],
     options: [
       {
         id: "champagne",
-        name: "If We Were Here Right Now…",
+        name: "If We Were Here Right Now...",
         choices: ["Laughing Together", "Looking At You", "Finally Saying It"],
       },
       {
@@ -247,9 +247,9 @@ const rawProducts: ShopProduct[] = [
   {
     id: "proposal-in-a-box111",
     name: "What I’ve Been Trying To Tell You",
-    shortDescription: "This isn’t a product… this is everything.",
+    shortDescription: "This isn’t a product... this is everything.",
     longDescription:
-      "I don’t know when it started. I don’t know how it got this serious. But I do know this—somewhere along the way, you became the person I think about when anything good happens. This… all of this… it’s just my way of asking something I’ve been too afraid to say directly.",
+      "I don’t know when it started. I don’t know how it got this serious. But I do know this,somewhere along the way, you became the person I think about when anything good happens. This... all of this... it’s just my way of asking something I’ve been too afraid to say directly.",
     price: 149900,
     originalPrice: 179900,
     images: [
@@ -263,13 +263,13 @@ const rawProducts: ShopProduct[] = [
     features: [
       "Everything I couldn’t say directly",
       "Every feeling, packed into one moment",
-      "Something real… finally",
-      "One question… hidden in all of this",
+      "Something real... finally",
+      "One question... hidden in all of this",
     ],
     options: [
       {
         id: "ring",
-        name: "If I Asked You…",
+        name: "If I Asked You...",
         choices: ["Would You Smile?", "Would You Stay?", "Would You Say Yes?"],
       },
       {
@@ -289,9 +289,9 @@ const rawProducts: ShopProduct[] = [
   {
     id: "eternity-couple-bracelets111",
     name: "The Place Where It Became You",
-    shortDescription: "Somewhere… everything changed.",
+    shortDescription: "Somewhere... everything changed.",
     longDescription:
-      "There’s always a place. Maybe we didn’t notice it at the time. Maybe it felt normal. But looking back… that’s where it started. Where you became different. Where you became important. These hold coordinates—but what they really hold… is that moment.",
+      "There’s always a place. Maybe we didn’t notice it at the time. Maybe it felt normal. But looking back... that’s where it started. Where you became different. Where you became important. These hold coordinates,but what they really hold... is that moment.",
     price: 5900,
     images: [
       "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900&q=80",
@@ -303,13 +303,13 @@ const rawProducts: ShopProduct[] = [
     features: [
       "A place that changed everything",
       "A reminder I carry every day",
-      "Two pieces… like it was always meant to be",
-      "Simple… but not to me",
+      "Two pieces... like it was always meant to be",
+      "Simple... but not to me",
     ],
     options: [
       {
         id: "leather_color",
-        name: "If This Was Us…",
+        name: "If This Was Us...",
         choices: ["Soft", "Strong", "Real", "Forever"],
       },
       {
@@ -327,9 +327,9 @@ const rawProducts: ShopProduct[] = [
   {
     id: "eternity-solitaire-ring",
     name: "Eternity Solitaire Ring",
-    shortDescription: "Some things are simple… and somehow mean everything.",
+    shortDescription: "Some things are simple... and somehow mean everything.",
     longDescription:
-      "There are moments that don’t need many words. This piece was made for one of those moments. A single brilliant-cut diamond, quietly holding light the way certain people hold your world together. Set in 14k white gold, timeless, steady… certain. Maybe it’s just a ring. Or maybe it’s something you’ve been meaning to say.",
+      "There are moments that don’t need many words. This piece was made for one of those moments. A single brilliant-cut diamond, quietly holding light the way certain people hold your world together. Set in 14k white gold, timeless, steady... certain. Maybe it’s just a ring. Or maybe it’s something you’ve been meaning to say.",
     price: 125000,
     originalPrice: 149000,
     images: [
@@ -345,7 +345,7 @@ const rawProducts: ShopProduct[] = [
       "Classic setting that never goes out of time",
       "Made to last longer than words sometimes can",
       "Comfort-fit, because some things should just feel right",
-      "Comes in a velvet box… for a moment that might matter",
+      "Comes in a velvet box... for a moment that might matter",
     ],
     options: [
       {
@@ -371,9 +371,9 @@ const rawProducts: ShopProduct[] = [
     id: "forever-bloom-bouquet",
     name: "Forever Bloom Bouquet",
     shortDescription:
-      "Not just flowers… something people give when they feel too much.",
+      "Not just flowers... something people give when they feel too much.",
     longDescription:
-      "Roses have always been the easy way out… when saying it directly feels harder. Twenty-four of them, carefully chosen, deep red, impossible to ignore. Soft petals, but loud meaning. You could call it a gift. Or maybe just a hint.",
+      "Roses have always been the easy way out... when saying it directly feels harder. Twenty-four of them, carefully chosen, deep red, impossible to ignore. Soft petals, but loud meaning. You could call it a gift. Or maybe just a hint.",
     price: 7800,
     originalPrice: 9200,
     images: [
@@ -385,10 +385,10 @@ const rawProducts: ShopProduct[] = [
     badge: "Bestseller",
     tags: ["Roses", "Unspoken", "Feelings"],
     features: [
-      "24 roses… not random, never random",
+      "24 roses... not random, never random",
       "Wrapped carefully, like something fragile",
       "Fresh, but meant to leave a lasting impression",
-      "Includes a note… if you decide to write what you mean",
+      "Includes a note... if you decide to write what you mean",
     ],
     options: [
       {
@@ -410,7 +410,7 @@ const rawProducts: ShopProduct[] = [
     name: "Memory Lane Personalized Album",
     shortDescription: "For things you didn’t realize were becoming important.",
     longDescription:
-      "It’s strange how small moments turn into the ones you never forget. This album wasn’t just made to store photos… but to hold everything in between them. The laughs, the pauses, the almost-said things. Maybe it’s just a collection. Or maybe it’s a story you’re still writing.",
+      "It’s strange how small moments turn into the ones you never forget. This album wasn’t just made to store photos... but to hold everything in between them. The laughs, the pauses, the almost-said things. Maybe it’s just a collection. Or maybe it’s a story you’re still writing.",
     price: 8900,
     images: [
       "https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=900&q=80",
@@ -421,7 +421,7 @@ const rawProducts: ShopProduct[] = [
     features: [
       "Made to hold more than just pictures",
       "Pages that won’t fade, even if time passes",
-      "Custom embossing… names, dates, or something only you understand",
+      "Custom embossing... names, dates, or something only you understand",
       "A place for moments that mattered more than expected",
     ],
     options: [
@@ -457,7 +457,7 @@ const rawProducts: ShopProduct[] = [
     name: "Romantic Getaway Hamper",
     shortDescription: "For a night that might mean more than planned.",
     longDescription:
-      "Some evenings are just… different. This set was made for one of those. Soft light, something sweet, something warm, and just enough quiet to say what you’ve been holding back. Everything here is carefully chosen—but what happens around it… that part is up to you.",
+      "Some evenings are just... different. This set was made for one of those. Soft light, something sweet, something warm, and just enough quiet to say what you’ve been holding back. Everything here is carefully chosen,but what happens around it... that part is up to you.",
     price: 12500,
     originalPrice: 15900,
     images: [
@@ -470,9 +470,9 @@ const rawProducts: ShopProduct[] = [
     tags: ["Moment", "Maybe Tonight", "Something"],
     features: [
       "A bottle meant to be opened at the right time",
-      "Chocolate… because some things should be shared",
+      "Chocolate... because some things should be shared",
       "A candle, for softer conversations",
-      "Two glasses… just in case",
+      "Two glasses... just in case",
       "A setup that feels intentional, even if you say it isn’t",
     ],
     options: [
@@ -501,9 +501,9 @@ const rawProducts: ShopProduct[] = [
   {
     id: "proposal-in-a-box",
     name: "Proposal in a Box – Complete Set",
-    shortDescription: "Everything… if you’re ready for everything.",
+    shortDescription: "Everything... if you’re ready for everything.",
     longDescription:
-      "This isn’t just a set. It’s what happens when you stop overthinking and just decide. Every piece here has a role—but none of them matter as much as the moment they lead to. You could call it a gift. Or you could call it what it really is: a question, waiting.",
+      "This isn’t just a set. It’s what happens when you stop overthinking and just decide. Every piece here has a role,but none of them matter as much as the moment they lead to. You could call it a gift. Or you could call it what it really is: a question, waiting.",
     price: 149900,
     originalPrice: 179900,
     images: [
@@ -515,7 +515,7 @@ const rawProducts: ShopProduct[] = [
     badge: "Exclusive",
     tags: ["Big Step", "No Turning Back", "Real"],
     features: [
-      "Everything needed… except the courage",
+      "Everything needed... except the courage",
       "Carefully arranged, like it was always meant to happen",
       "Designed for a moment you won’t forget",
       "Includes space for one important question",
@@ -550,9 +550,9 @@ const rawProducts: ShopProduct[] = [
   {
     id: "eternity-couple-bracelets",
     name: "Eternity Couple Bracelets",
-    shortDescription: "For two people… who somehow ended up connected.",
+    shortDescription: "For two people... who somehow ended up connected.",
     longDescription:
-      "It’s funny how one place, one moment, or one meeting can change everything. These bracelets hold coordinates—but they’re really about what happened there. Subtle, simple, easy to wear… but impossible to ignore once you know what they mean.",
+      "It’s funny how one place, one moment, or one meeting can change everything. These bracelets hold coordinates,but they’re really about what happened there. Subtle, simple, easy to wear... but impossible to ignore once you know what they mean.",
     price: 5900,
     images: [
       "https://images.unsplash.com/photo-1633810543462-77c4a3b13f07?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YnJhY2VsZXR8ZW58MHx8MHx8fDA%3D",
@@ -564,7 +564,7 @@ const rawProducts: ShopProduct[] = [
     features: [
       "Coordinates that mean something (to you)",
       "A quiet reminder, worn every day",
-      "Two pieces… meant to exist together",
+      "Two pieces... meant to exist together",
       "Simple design, complicated meaning",
     ],
     options: [
@@ -1356,7 +1356,7 @@ const rawProducts: ShopProduct[] = [
     id: "the-shop-elite",
     name: "THE SHOP Elite Chronograph",
     shortDescription:
-      "The pinnacle of the THE SHOP line — a full chronograph with dual sub-dials and a titanium case.",
+      "The pinnacle of the THE SHOP line, a full chronograph with dual sub-dials and a titanium case.",
     longDescription:
       "Built for those who accept nothing less than extraordinary. The THE SHOP Elite features a 43 mm Grade-5 titanium case, tri-compax chronograph layout, and a flying-seconds sub-dial. The domed sapphire crystal sits atop a dial hand-treated with Super-LumiNova® for clear readability in any light.",
     price: 28500,
@@ -1443,7 +1443,7 @@ const rawProducts: ShopProduct[] = [
       "Hand-stitched contrasting thread",
       "Capacity: 8 cards + notes",
       "Thumb-notch for easy access",
-      "Dimensions: 10.5 × 7.5 × 0.6 cm",
+      "Dimensions: 10.5 �, 7.5 �, 0.6 cm",
     ],
     options: [
       {
@@ -1459,7 +1459,7 @@ const rawProducts: ShopProduct[] = [
     id: "canvas-tote",
     name: "Heritage Canvas Tote Bag",
     shortDescription:
-      "Heavy-duty waxed canvas and reclaimed leather handles — a bag built to last decades.",
+      "Heavy-duty waxed canvas and reclaimed leather handles, a bag built to last decades.",
     longDescription:
       "Our Heritage Canvas Tote is made from 18 oz waxed canvas with reinforced stress points and reclaimed leather handles. It comfortably carries a 16-inch laptop, gym kit, or a full day of groceries. A zinc-plated brass buckle keeps the bag closed when you need it.",
     price: 5400,
@@ -1830,7 +1830,7 @@ const rawProducts: ShopProduct[] = [
     shortDescription:
       "A perfectly draping, 500GSM ultra-dense cotton hoodie designed for life.",
     longDescription:
-      "We took the staple hoodie and uncompromisingly upgraded every thread. Knitted from custom 500-gram heavy loopback cotton, this hoodie features a modern, slightly boxy fit, dropped shoulders, and a double-lined hood that holds its shape permanently. No strings, no logos — just immaculate tailoring.",
+      "We took the staple hoodie and uncompromisingly upgraded every thread. Knitted from custom 500-gram heavy loopback cotton, this hoodie features a modern, slightly boxy fit, dropped shoulders, and a double-lined hood that holds its shape permanently. No strings, no logos, just immaculate tailoring.",
     price: 9500,
     originalPrice: 11000,
     images: [
@@ -3298,11 +3298,11 @@ export const allProducts: ShopProduct[] = rawProducts.map((product) => ({
   images: product.images.map(formatImageUrl),
 }));
 
-// ─── Helper — get a single product by id ─────────────────────────────────────
+// ─── Helper , get a single product by id ─────────────────────────────────────
 export const getProductById = (id: string): ShopProduct | undefined =>
   allProducts.find((p) => p.active !== false && p.id === id);
 
-// ─── Helper — get products by category ───────────────────────────────────────
+// ─── Helper , get products by category ───────────────────────────────────────
 export const getProductsByCategory = (category: string): ShopProduct[] =>
   category === "All"
     ? allProducts.filter((p) => p.active !== false)

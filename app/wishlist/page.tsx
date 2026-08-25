@@ -8,7 +8,7 @@ import Footer from "../components/Footer";
 import { FadeIn } from "../components/FadeIn";
 import { useWishlist } from "../context/WishlistContext";
 import { useCart } from "../context/CartContext";
-import { allProducts, formatPrice } from "../data/allProducts";
+import { allProducts, formatPrice, ShopProduct } from "../data/allProducts";
 import { ShoppingBag, ArrowRight, X, HeartCrack } from "lucide-react";
 import { toast } from "sonner";
 
@@ -22,13 +22,13 @@ export default function WishlistPage() {
       .filter(Boolean) as typeof allProducts;
   }, [wishlist]);
 
-  const handleQuickAdd = (e: React.MouseEvent, product: any) => {
+  const handleQuickAdd = (e: React.MouseEvent, product: ShopProduct) => {
     e.preventDefault();
     e.stopPropagation();
 
     const defaultOptions: Record<string, string> = {};
     if (product.options) {
-      product.options.forEach((opt: any) => {
+      product.options.forEach((opt) => {
         defaultOptions[opt.id] = opt.choices[0];
       });
     }

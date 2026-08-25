@@ -4,7 +4,11 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { CartProvider } from "./context/CartContext";
 import { WishlistProvider } from "./context/WishlistContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import CartDrawer from "./components/CartDrawer";
+import ContextMenu from "./components/ContextMenu";
+import BackToTop from "./components/BackToTop";
+import SwipeNav from "./components/SwipeNav";
 import { Toaster } from "sonner";
 
 const inter = Inter({
@@ -16,13 +20,16 @@ export const metadata: Metadata = {
   verification: {
     google: "pCI23x8QkqEkm14y5vcYidDqNBFz646fRm5d15_hts4",
   },
-  title: `${siteConfig.name} — ${siteConfig.tagline}`,
+  title: `${siteConfig.name} | ${siteConfig.tagline}`,
   description: siteConfig.description,
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.name }],
   metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: siteConfig.url,
+  },
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -31,7 +38,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} — ${siteConfig.tagline}`,
+        alt: `${siteConfig.name} | ${siteConfig.tagline}`,
       },
     ],
     locale: "en_US",
@@ -44,23 +51,32 @@ export const metadata: Metadata = {
     images: [siteConfig.ogImage],
   },
   icons: {
-    icon: siteConfig.logoSrc || "/images/circular-logo.png",
-    apple: [
-      {
-        url: siteConfig.logoSrc || "/images/circular-logo.png",
-        sizes: "180x180",
-        type: "image/png",
-      },
+    icon: [
+      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
     ],
+    apple: [
+      { url: "/icons/icon-152x152.png", sizes: "152x152", type: "image/png" },
+      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: siteConfig.logoSrc || "/images/circular-logo.png",
   },
-  manifest: "/manifest", // Next.js auto-resolves this to /app/manifest.ts
+  manifest: "/manifest.json",
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "black-translucent",
+    "apple-mobile-web-app-title": siteConfig.name,
+    "application-name": siteConfig.name,
+    "msapplication-TileColor": "#4F46E5",
+    "theme-color": "#4F46E5",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#3932A9",
+  themeColor: "#4F46E5",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  maximumScale: 5,
   viewportFit: "cover",
 };
 
@@ -75,7 +91,7 @@ export default function RootLayout({
       className={`${inter.variable} scroll-smooth antialiased h-full`}
     >
       <body className="min-h-full flex flex-col font-sans bg-surface-alt text-heading pb-20 md:pb-0">
-        {/* ── JSON-LD Structured Data ─────────────────────────────────────── */}
+        {/* JSON-LD Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -119,12 +135,17 @@ export default function RootLayout({
             }),
           }}
         />
-        <WishlistProvider>
-          <CartProvider>
-            {children}
-            <CartDrawer />
-          </CartProvider>
-        </WishlistProvider>
+        <ThemeProvider>
+          <WishlistProvider>
+            <CartProvider>
+              {children}
+              <CartDrawer />
+              <ContextMenu />
+            </CartProvider>
+          </WishlistProvider>
+          <BackToTop />
+          <SwipeNav />
+        </ThemeProvider>
         <Toaster
           position="top-center"
           expand={true}

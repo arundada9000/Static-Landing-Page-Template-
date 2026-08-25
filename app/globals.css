@@ -5,8 +5,8 @@
 
   /*
    * ══════════════════════════════════════════════════════
-   *  BRAND COLORS — Change these to rebrand for any client.
-   *  All components automatically inherit these values.
+   *  iOS HIG PREMIUM DESIGN TOKENS
+   *  SF Pro-inspired spacing, depth, and motion system
    * ══════════════════════════════════════════════════════
    */
 
@@ -25,18 +25,40 @@
   --color-accent:         #F59E0B;
   --color-accent-light:   #FDE68A;
 
-  /* Neutral Surface */
+  /* Neutral Surface — iOS system grays */
   --color-surface:        #ffffff;
   --color-surface-alt:    #fafafa;
   --color-border:         #e8e0ff;
   --color-muted:          #78716c;
   --color-heading:        #1c1917;
   --color-body:           #44403c;
+
+  /* iOS Depth System */
+  --shadow-xs:  0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.10);
+  --shadow-xl:  0 16px 48px rgba(0,0,0,0.12);
+  --shadow-2xl: 0 24px 64px rgba(0,0,0,0.16);
+
+  /* iOS Spring Curves */
+  --ease-spring:    cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-bounce:    cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-ios:       cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-smooth:    cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* iOS Glass Tokens */
+  --glass-bg:       rgba(255, 255, 255, 0.72);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.88);
+  --glass-border:   rgba(255, 255, 255, 0.5);
+  --glass-blur:     20px;
+  --glass-blur-heavy: 40px;
 }
 
 @layer base {
   :root {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
   *, *::before, *::after {
@@ -46,11 +68,13 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     background-color: #fafafa;
     color: #1c1917;
+    overscroll-behavior: none;
   }
 
   ::selection {
@@ -58,9 +82,9 @@
     color: white;
   }
 
-  /* Premium Modern Scrollbar */
+  /* iOS-style premium scrollbar */
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 6px;
   }
 
   ::-webkit-scrollbar-track {
@@ -68,33 +92,31 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #e2e8f0;
-    border-radius: 20px;
-    border: 3px solid transparent;
-    background-clip: content-box;
+    background: rgba(0,0,0,0.15);
+    border-radius: 100px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #cbd5e1;
-    background-clip: content-box;
+    background: rgba(0,0,0,0.25);
   }
-}
 
-@layer utilities {
-  .section-padding {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
+  /* iOS text rendering */
+  body {
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   }
-  @media (min-width: 1024px) {
-    .section-padding {
-      padding-top: 8rem;
-      padding-bottom: 8rem;
-    }
+
+  /* Smooth focus ring for keyboard nav */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 8px;
   }
 }
 
 /* ─────────────────────────────────────────
-   GLOBAL KEYFRAME ANIMATIONS
+   iOS HIG ANIMATION KEYFRAMES
+   Spring-based, physics-inspired motion
 ───────────────────────────────────────── */
 
 @keyframes float {
@@ -149,17 +171,83 @@
   50%       { transform: translateY(-8px); }
 }
 
+/* iOS rubber-band bounce */
+@keyframes ios-bounce {
+  0%   { transform: scale(0.95); opacity: 0.5; }
+  50%  { transform: scale(1.02); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* iOS haptic tap feedback */
+@keyframes haptic-tap {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* iOS long press feedback */
+@keyframes haptic-long-press {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(0.94); }
+  60%  { transform: scale(1.01); }
+  100% { transform: scale(1); }
+}
+
+/* Success checkmark animation */
+@keyframes checkmark-draw {
+  0%   { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* iOS sheet slide up */
+@keyframes sheet-slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* iOS sheet slide down */
+@keyframes sheet-slide-down {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+/* Stagger fade in */
+@keyframes stagger-fade {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Magnetic pull effect */
+@keyframes magnetic-pull {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+  50%       { box-shadow: 0 0 24px 8px rgba(79, 70, 229, 0.15); }
+}
+
 /* ─────────────────────────────────────────
-   ANIMATION UTILITY CLASSES
+   iOS HIG ANIMATION UTILITY CLASSES
 ───────────────────────────────────────── */
+
 .animate-float       { animation: float 6s ease-in-out infinite; }
 .animate-float-slow  { animation: float-slow 9s ease-in-out infinite; }
 .animate-pulse-glow  { animation: pulse-glow 2.5s ease-in-out infinite; }
-.animate-slide-up    { animation: slide-up 0.6s ease-out both; }
-.animate-scale-in    { animation: scale-in 0.5s ease-out both; }
+.animate-slide-up    { animation: slide-up 0.6s var(--ease-ios) both; }
+.animate-scale-in    { animation: scale-in 0.5s var(--ease-spring) both; }
 .animate-spin-slow   { animation: spin-slow 20s linear infinite; }
-.animate-fade-in-up  { animation: fade-in-up 0.7s ease-out both; }
+.animate-fade-in-up  { animation: fade-in-up 0.7s var(--ease-ios) both; }
 .animate-bounce-soft { animation: bounce-soft 2s ease-in-out infinite; }
+.animate-ios-bounce  { animation: ios-bounce 0.5s var(--ease-spring) both; }
+.animate-haptic-tap  { animation: haptic-tap 0.15s var(--ease-ios) both; }
+.animate-haptic-long { animation: haptic-long-press 0.4s var(--ease-spring) both; }
+.animate-stagger     { animation: stagger-fade 0.5s var(--ease-ios) both; }
+.animate-magnetic    { animation: magnetic-pull 0.3s var(--ease-spring) both; }
+.animate-glow-pulse  { animation: glow-pulse 2s ease-in-out infinite; }
 
 .animate-shimmer {
   background: linear-gradient(
@@ -177,6 +265,177 @@
   animation: gradient-shift 6s ease infinite;
 }
 
+/* ─────────────────────────────────────────
+   iOS HIG MICRO-INTERACTION UTILITIES
+───────────────────────────────────────── */
+
+/* Press & Hold — iOS-style haptic feedback */
+.ios-press {
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-ios);
+  will-change: transform;
+}
+.ios-press:active {
+  transform: scale(0.96);
+}
+
+/* Press and hold — deeper haptic */
+.ios-press-deep {
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-ios);
+  will-change: transform;
+}
+.ios-press-deep:active {
+  transform: scale(0.92);
+  transition: transform 0.1s var(--ease-ios);
+}
+
+/* Hover lift — iOS card depth */
+.ios-hover-lift {
+  transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-ios);
+  will-change: transform, box-shadow;
+}
+.ios-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.ios-hover-lift:active {
+  transform: translateY(-1px) scale(0.99);
+  box-shadow: var(--shadow-sm);
+  transition-duration: 0.1s;
+}
+
+/* 3D Tilt — Apple Store card effect */
+.ios-tilt {
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-ios);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.ios-tilt:hover {
+  transform: perspective(800px) rotateX(-2deg) rotateY(2deg) translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Magnetic CTA — button pull effect */
+.ios-magnetic {
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-ios);
+}
+.ios-magnetic:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-lg);
+}
+.ios-magnetic:active {
+  transform: scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* iOS Glass Morphism */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+.glass-heavy {
+  background: var(--glass-bg-heavy);
+  backdrop-filter: blur(var(--glass-blur-heavy));
+  -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
+  border: 1px solid var(--glass-border);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* iOS-style gradient borders */
+.ios-gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+}
+.ios-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* iOS segmented control */
+.ios-segmented {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 12px;
+  padding: 2px;
+  gap: 2px;
+}
+
+/* iOS toggle/chip active state */
+.ios-chip-active {
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* ─────────────────────────────────────────
+   iOS HIG COMPONENT UTILITIES
+───────────────────────────────────────── */
+
+/* Section padding */
+@layer utilities {
+  .section-padding {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+  }
+}
+
+/* Safe area padding for iOS */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* iOS pull-to-refresh hint */
+.pull-indicator {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(0,0,0,0.15);
+  margin: 0 auto;
+}
+
+/* iOS sheet handle */
+.sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(0,0,0,0.2);
+  margin: 8px auto 0;
+}
+
 /* Stagger delay helpers */
 .delay-100  { animation-delay: 100ms; }
 .delay-200  { animation-delay: 200ms; }
@@ -185,6 +444,10 @@
 .delay-500  { animation-delay: 500ms; }
 .delay-700  { animation-delay: 700ms; }
 .delay-1000 { animation-delay: 1000ms; }
+
+/* ─────────────────────────────────────────
+   LEGACY UTILITIES (preserved)
+───────────────────────────────────────── */
 
 /* Card hover lift */
 .hover-lift {
@@ -203,3 +466,112 @@
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+/* ─────────────────────────────────────────
+   ADVANCED INTERACTION UTILITIES
+   Double-click, context menu, gestures
+───────────────────────────────────────── */
+
+/* Double-click flash feedback */
+@keyframes double-click-flash {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 40%, transparent); }
+  50%  { box-shadow: 0 0 0 12px color-mix(in srgb, var(--color-primary) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 0%, transparent); }
+}
+.animate-double-click-flash {
+  animation: double-click-flash 0.5s var(--ease-ios);
+}
+
+/* Swipe reveal background */
+@keyframes swipe-reveal {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-swipe-reveal {
+  animation: swipe-reveal 0.3s var(--ease-spring) both;
+}
+
+/* Long press scale down */
+@keyframes long-press-scale {
+  0%   { transform: scale(1); }
+  100% { transform: scale(0.92); }
+}
+.animate-long-press {
+  animation: long-press-scale 0.6s var(--ease-ios) forwards;
+}
+
+/* Ripple effect for touch/click */
+@keyframes ripple-expand {
+  0%   { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-container::after {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0);
+}
+.ripple-container:active::after {
+  animation: ripple-expand 0.6s var(--ease-ios);
+}
+
+/* Context menu backdrop blur */
+.context-menu-backdrop {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* Shake animation for errors */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: shake 0.5s var(--ease-ios);
+}
+
+/* Success pop */
+@keyframes success-pop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-success-pop {
+  animation: success-pop 0.4s var(--ease-spring);
+}
+
+/* Card press darken */
+.ios-press-darken {
+  transition: filter 0.2s var(--ease-ios), transform 0.2s var(--ease-spring);
+}
+.ios-press-darken:active {
+  filter: brightness(0.95);
+  transform: scale(0.98);
+}
+
+/* Swipe hint animation */
+@keyframes swipe-hint {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-8px); }
+}
+.animate-swipe-hint {
+  animation: swipe-hint 1.5s var(--ease-ios) 2;
+}
+
+/* Floating badge bounce */
+@keyframes badge-bounce {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+.animate-badge-bounce {
+  animation: badge-bounce 0.3s var(--ease-spring);
+}

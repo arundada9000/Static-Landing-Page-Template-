@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { siteConfig } from "@/config/site";
 import {
   CopyCheck,
@@ -8,15 +7,13 @@ import {
   Lock,
   Globe,
   AlertTriangle,
-  Scale,
   HeadphonesIcon,
-  ArrowDown,
+  Clock,
 } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 
 export default function TermsPage() {
   const lastUpdated = new Date().toLocaleDateString("en-US", {
@@ -24,15 +21,6 @@ export default function TermsPage() {
     day: "numeric",
     year: "numeric",
   });
-
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   const sections = [
     {
@@ -65,14 +53,6 @@ export default function TermsPage() {
       title: "6. Support & Contact",
       icon: <HeadphonesIcon className="w-5 h-5" />,
     },
-  ];
-
-  const floatingOrbs = [
-    { size: 350, x: "-8%", y: "5%", delay: 0, dur: 9 },
-    { size: 220, x: "80%", y: "55%", delay: 1.2, dur: 11 },
-    { size: 140, x: "60%", y: "10%", delay: 0.6, dur: 8 },
-    { size: 90, x: "25%", y: "75%", delay: 2.1, dur: 7 },
-    { size: 70, x: "90%", y: "25%", delay: 0.4, dur: 6 },
   ];
 
   const contentSections = [
@@ -155,141 +135,28 @@ export default function TermsPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* ── Hero Banner ── */}
+        {/* Hero */}
         <section
-          ref={heroRef}
-          className="relative overflow-hidden text-white min-h-screen flex items-center justify-center"
+          className="text-white pt-32 pb-20 lg:pt-40 lg:pb-24"
+          style={{ backgroundColor: "var(--color-primary-dark)" }}
         >
-          {/* Parallax BG */}
-          <motion.div
-            className="absolute inset-0 will-change-transform"
-            style={{ y: bgY }}
-          >
-            <Image
-              src="/images/terms-hero-bg.jpeg"
-              alt="Terms page background"
-              fill
-              className="object-cover object-center"
-              priority
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(20,18,68,0.80) 0%, rgba(55,48,163,0.60) 50%, rgba(20,18,68,0.88) 100%)",
-              }}
-            />
-          </motion.div>
-
-          {/* Floating orbs */}
-          {floatingOrbs.map((orb, i) => (
-            <motion.div
-              key={i}
-              className="absolute rounded-full pointer-events-none"
-              style={{
-                width: orb.size,
-                height: orb.size,
-                left: orb.x,
-                top: orb.y,
-                background:
-                  "radial-gradient(circle, color-mix(in srgb, var(--color-primary-light) 20%, transparent) 0%, transparent 70%)",
-                filter: "blur(50px)",
-              }}
-              animate={{ y: [0, -28, 0], x: [0, 18, 0], scale: [1, 1.1, 1] }}
-              transition={{
-                duration: orb.dur,
-                delay: orb.delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-          ))}
-
-          {/* Grid lines */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
-
-          {/* Content */}
-          <motion.div
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center py-32"
-            style={{ y: textY, opacity }}
-          >
-            {/* Icon badge */}
-            <motion.div
-              className="inline-flex items-center justify-center p-4 rounded-3xl mb-8 relative overflow-hidden"
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, ease: "backOut" }}
-              whileHover={{ scale: 1.08 }}
-            >
-              <div
-                className="absolute inset-0 opacity-25"
-                style={{ backgroundColor: "var(--color-accent)" }}
-              />
-              <div className="absolute inset-0 backdrop-blur-md" />
-              <Scale
-                className="w-10 h-10 relative z-10"
-                style={{ color: "var(--color-accent-light)" }}
-              />
-            </motion.div>
-
-            <motion.h1
-              className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 text-white"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-            >
-              Terms of Service
-            </motion.h1>
-
-            <motion.p
-              className="text-xl text-white/70 max-w-2xl mx-auto mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-            >
-              Please read these terms carefully before using our platform.
-            </motion.p>
-
-            <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-white/80 text-sm font-medium"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-            >
-              <FileText className="w-4 h-4" />
-              Last Updated: {lastUpdated}
-            </motion.div>
-
-            {/* Scroll hint */}
-            <motion.div
-              className="mt-14 flex flex-col items-center gap-2 text-white/40 text-xs tracking-widest uppercase"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1, duration: 0.5 }}
-            >
-              <span>Read below</span>
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 1.5,
-                  ease: "easeInOut",
-                }}
-              >
-                <ArrowDown className="w-4 h-4" />
-              </motion.div>
-            </motion.div>
-          </motion.div>
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <FadeIn>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+                Terms of Service
+              </h1>
+              <p className="text-base md:text-lg text-white/60 max-w-xl mx-auto mb-6">
+                Please read these terms carefully before using our platform.
+              </p>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.06] text-white/70 text-sm font-medium">
+                <Clock className="w-4 h-4" />
+                Last Updated: {lastUpdated}
+              </div>
+            </FadeIn>
+          </div>
         </section>
 
-        {/* ── Content Section ── */}
+        {/* Content Section */}
         <section className="py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row gap-12 items-start">
@@ -419,12 +286,12 @@ export default function TermsPage() {
                           {[
                             {
                               href: `mailto:${siteConfig.contact.email}`,
-                              emoji: "✉️",
+                              icon: "Mail",
                               label: "Email Support",
                             },
                             {
                               href: `tel:${siteConfig.contact.phone.replace(/\s/g, "")}`,
-                              emoji: "📞",
+                              icon: "Phone",
                               label: "Call Us",
                             },
                           ].map((item, i) => (
@@ -439,7 +306,7 @@ export default function TermsPage() {
                               transition={{ type: "spring", stiffness: 300 }}
                             >
                               <span style={{ color: "var(--color-primary)" }}>
-                                {item.emoji}
+                                {item.icon === "Mail" ? "Email" : "Phone"}
                               </span>
                               <span className="font-bold text-stone-900">
                                 {item.label}

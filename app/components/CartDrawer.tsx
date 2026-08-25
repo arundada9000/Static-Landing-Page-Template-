@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "../context/CartContext";
 import { X, Plus, Minus, Trash2, QrCode, ArrowLeft, Check, Download } from "lucide-react";
 import { formatPrice } from "../data/allProducts";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useDragControls, PanInfo } from "framer-motion";
 import { siteConfig } from "@/config/site";
 
 export default function CartDrawer() {
@@ -23,45 +23,76 @@ export default function CartDrawer() {
 
   const [showQR, setShowQR] = useState(false);
   const [activePaymentIdx, setActivePaymentIdx] = useState(0);
+  const [swipeOffset, setSwipeOffset] = useState(0);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
-  // Prevent scroll when open
+  // Prevent scroll when open with proper cleanup
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
     }
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isOpen]);
+
+  // iOS-style swipe-to-dismiss handler
+  const handleDragEnd = useCallback(
+    (_: unknown, info: PanInfo) => {
+      setSwipeOffset(0);
+      // Dismiss on swipe down > 100px or velocity > 500
+      if (info.offset.y > 100 || info.velocity.y > 500) {
+        closeCart();
+      }
+    },
+    [closeCart]
+  );
+
+  // Swipe to remove individual item
+  const [swipedItem, setSwipedItem] = useState<number | null>(null);
 
   return (
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
+          {/* Backdrop, iOS dimming */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 bg-stone-900/40 backdrop-blur-sm"
             onClick={closeCart}
           />
 
-          {/* Drawer */}
+          {/* Drawer, iOS Sheet Style */}
           <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed top-0 right-0 z-50 w-full max-w-sm h-[100dvh] bg-white shadow-2xl flex flex-col"
+            ref={drawerRef}
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%" }}
+            transition={{
+              type: "spring",
+              stiffness: 300,
+              damping: 30,
+              mass: 0.8,
+            }}
+            drag="y"
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={0.2}
+            onDragEnd={handleDragEnd}
+            className="fixed top-0 right-0 z-50 w-full max-w-sm h-[100dvh] bg-white shadow-2xl flex flex-col rounded-l-3xl overflow-hidden"
           >
+            {/* iOS sheet handle */}
+            <div className="sheet-handle" />
+
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-stone-100">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-stone-100">
               {showQR ? (
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setShowQR(false)}
-                    className="p-1 -ml-1 text-stone-400 hover:text-stone-900 transition-colors"
+                    className="p-2 -ml-2 text-stone-400 hover:text-stone-900 rounded-full transition-all ios-press cursor-pointer"
                   >
                     <ArrowLeft className="w-5 h-5" />
                   </button>
@@ -75,19 +106,20 @@ export default function CartDrawer() {
                     Your Cart
                   </h2>
                   {items.length > 0 && (
-                    <button
+                    <motion.button
                       onClick={clearCart}
-                      className="text-[10px] uppercase tracking-wider font-extrabold text-rose-500 hover:text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-full transition-colors"
+                      className="text-[10px] uppercase tracking-wider font-extrabold text-rose-500 hover:text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-full transition-all ios-press cursor-pointer"
+                      whileTap={{ scale: 0.9 }}
                     >
                       Clear All
-                    </button>
+                    </motion.button>
                   )}
                 </div>
               )}
 
               <button
                 onClick={closeCart}
-                className="p-2 -mr-2 text-stone-400 hover:bg-stone-100 hover:text-stone-900 rounded-full transition-colors"
+                className="p-2 -mr-2 text-stone-400 hover:bg-stone-100 hover:text-stone-900 rounded-full transition-all ios-press cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -106,16 +138,16 @@ export default function CartDrawer() {
                     </h3>
                   </div>
 
-                  {/* Payment Tabs (only if multiple) */}
+                  {/* Payment Tabs, iOS Segmented Control */}
                   {siteConfig.qrPayments.length > 1 && (
-                    <div className="flex p-1 bg-stone-200/50 rounded-[1.25rem] w-full border border-stone-100 shadow-inner">
+                    <div className="ios-segmented bg-stone-200/50 w-full border border-stone-100 shadow-inner">
                       {siteConfig.qrPayments.map((payment, idx) => (
                         <button
                           key={payment.name}
                           onClick={() => setActivePaymentIdx(idx)}
-                          className={`flex-1 py-2 text-[11px] font-extrabold rounded-xl transition-all duration-300 outline-none cursor-pointer ${
+                          className={`relative flex-1 py-2.5 text-[11px] font-extrabold rounded-[10px] transition-all duration-200 outline-none cursor-pointer ${
                             activePaymentIdx === idx
-                              ? "bg-white text-stone-900 shadow-md scale-[1.03]"
+                              ? "ios-chip-active text-stone-900"
                               : "text-stone-400 hover:text-stone-600 hover:bg-white/30"
                           }`}
                         >
@@ -147,12 +179,12 @@ export default function CartDrawer() {
                     )}
                   </div>
                   
-                  {/* Download QR Button */}
+                  {/* Download QR Button, iOS press feedback */}
                   {siteConfig.qrPayments[activePaymentIdx]?.imageSrc && (
                     <a
                       href={siteConfig.qrPayments[activePaymentIdx].imageSrc}
                       download={`QR_${siteConfig.qrPayments[activePaymentIdx].name}.jpg`}
-                      className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-stone-100 text-stone-500 text-[10px] font-extrabold uppercase tracking-[0.1em] hover:bg-[var(--color-primary)] hover:text-white transition-all shadow-sm active:scale-95"
+                      className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-stone-100 text-stone-500 text-[10px] font-extrabold uppercase tracking-[0.1em] hover:bg-[var(--color-primary)] hover:text-white transition-all shadow-sm ios-press"
                     >
                       <Download className="w-3 h-3" />
                       Download QR
@@ -179,15 +211,15 @@ export default function CartDrawer() {
                 <div className="mt-6 space-y-3">
                   <button
                     onClick={() => checkoutViaWhatsApp(true)}
-                    className="w-full flex justify-center items-center gap-2 py-4 px-6 rounded-2xl font-extrabold text-white text-lg tracking-tight shadow-xl shadow-[var(--color-primary)]/20 transition-all hover:-translate-y-1 hover:brightness-110 active:scale-95 group"
+                    className="w-full flex justify-center items-center gap-2 py-4 px-6 rounded-2xl font-extrabold text-white text-lg tracking-tight shadow-xl shadow-[var(--color-primary)]/20 transition-all ios-magnetic group"
                     style={{ background: "var(--color-primary)" }}
                   >
-                    <Check className="w-6 h-6 group-hover:rotate-12 transition-transform" />
+                    <Check className="w-6 h-6 group-hover:rotate-12 transition-transform duration-300" />
                     I've Sent the Payment
                   </button>
                   <button
                     onClick={() => setShowQR(false)}
-                    className="w-full py-2 text-stone-400 font-bold text-xs tracking-widest uppercase hover:text-stone-900 transition-colors"
+                    className="w-full py-2 text-stone-400 font-bold text-xs tracking-widest uppercase hover:text-stone-900 transition-colors ios-press"
                   >
                     Back to my Order
                   </button>
@@ -196,112 +228,137 @@ export default function CartDrawer() {
             ) : (
               // -- Default Items View --
               <>
-                <div className="flex-1 overflow-y-auto p-4 space-y-6">
+                <div className="flex-1 overflow-y-auto p-5 space-y-4">
                   {items.length === 0 ? (
                     <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
-                      <div className="w-20 h-20 rounded-full flex items-center justify-center bg-stone-50">
+                      <motion.div
+                        className="w-20 h-20 rounded-full flex items-center justify-center bg-stone-50"
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                      >
                         <Trash2 className="w-8 h-8 text-stone-300" />
-                      </div>
+                      </motion.div>
                       <p className="text-stone-500 font-medium">
                         Your cart is empty.
                       </p>
                       <button
                         onClick={closeCart}
-                        className="px-6 py-2 bg-stone-900 text-white rounded-full font-bold text-sm hover:bg-stone-800 transition-colors"
+                        className="px-6 py-2.5 bg-stone-900 text-white rounded-full font-bold text-sm hover:bg-stone-800 transition-all ios-press"
                       >
                         Continue Shopping
                       </button>
                     </div>
                   ) : (
-                    items.map((item, idx) => (
-                      <div key={idx} className="flex gap-4">
-                        <Link href={`/shop/${item.product.id}`} onClick={closeCart} className="w-20 h-20 relative rounded-xl overflow-hidden bg-stone-100 shrink-0 border border-stone-100 group">
-                          <Image
-                            src={item.product.images[0]}
-                            alt={item.product.name}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        </Link>
-                        <div className="flex-1 flex flex-col justify-between min-w-0">
-                          <div>
-                            <Link href={`/shop/${item.product.id}`} onClick={closeCart}>
-                              <h3 className="font-bold text-stone-900 text-sm leading-tight line-clamp-2 hover:text-[var(--color-primary)] transition-colors">
-                                {item.product.name}
-                              </h3>
-                            </Link>
-                            {/* Selected Options */}
-                            <div className="text-xs text-stone-500 mt-1 space-y-0.5 w-full">
-                              {Object.entries(item.selectedOptions).map(
-                                ([key, val]) => (
-                                  <div key={key} className="truncate">
-                                    <span className="font-medium text-stone-400">
-                                      {item.product.options?.find((o) =>
-                                        o.choices.includes(val),
-                                      )?.name || "Option"}
-                                      :
-                                    </span>{" "}
-                                    {val}
-                                  </div>
-                                ),
-                              )}
+                    <AnimatePresence mode="popLayout">
+                      {items.map((item, idx) => (
+                        <motion.div
+                          key={`${item.product.id}-${JSON.stringify(item.selectedOptions)}`}
+                          layout
+                          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, x: -100, scale: 0.9 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 300,
+                            damping: 25,
+                          }}
+                          className="flex gap-4 bg-white rounded-2xl p-3 border border-stone-100 shadow-sm"
+                        >
+                          <Link href={`/shop/${item.product.id}`} onClick={closeCart} className="w-20 h-20 relative rounded-xl overflow-hidden bg-stone-100 shrink-0 border border-stone-100 group">
+                            <Image
+                              src={item.product.images[0]}
+                              alt={item.product.name}
+                              fill
+                              className="object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </Link>
+                          <div className="flex-1 flex flex-col justify-between min-w-0">
+                            <div>
+                              <Link href={`/shop/${item.product.id}`} onClick={closeCart}>
+                                <h3 className="font-bold text-stone-900 text-sm leading-tight line-clamp-2 hover:text-[var(--color-primary)] transition-colors">
+                                  {item.product.name}
+                                </h3>
+                              </Link>
+                              {/* Selected Options */}
+                              <div className="text-xs text-stone-500 mt-1 space-y-0.5 w-full">
+                                {Object.entries(item.selectedOptions).map(
+                                  ([key, val]) => (
+                                    <div key={key} className="truncate">
+                                      <span className="font-medium text-stone-400">
+                                        {item.product.options?.find((o) =>
+                                          o.choices.includes(val),
+                                        )?.name || "Option"}
+                                        :
+                                      </span>{" "}
+                                      {val}
+                                    </div>
+                                  ),
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between mt-3">
+                              {/* Qty Controls, iOS Stepper Style */}
+                              <div className="flex items-center gap-1.5 bg-stone-50 rounded-full p-1 border border-stone-100 shadow-sm">
+                                <motion.button
+                                  onClick={() => updateQty(idx, item.quantity - 1)}
+                                  className="p-1.5 text-rose-500 hover:bg-rose-100 rounded-full transition-colors cursor-pointer"
+                                  whileTap={{ scale: 0.8 }}
+                                  aria-label={`Decrease quantity of ${item.product.name}`}
+                                >
+                                  <Minus className="w-4 h-4" />
+                                </motion.button>
+                                <motion.span
+                                  key={item.quantity}
+                                  initial={{ scale: 0.8, opacity: 0.5 }}
+                                  animate={{ scale: 1, opacity: 1 }}
+                                  className="text-sm font-extrabold w-6 text-center select-none text-stone-700"
+                                  aria-live="polite"
+                                >
+                                  {item.quantity}
+                                </motion.span>
+                                <motion.button
+                                  onClick={() => updateQty(idx, item.quantity + 1)}
+                                  className="p-1.5 text-emerald-500 hover:bg-emerald-100 rounded-full transition-colors cursor-pointer"
+                                  whileTap={{ scale: 0.8 }}
+                                  aria-label={`Increase quantity of ${item.product.name}`}
+                                >
+                                  <Plus className="w-4 h-4" />
+                                </motion.button>
+                              </div>
+
+                              {/* Remove, iOS press feedback */}
+                              <motion.button
+                                onClick={() => removeItem(idx)}
+                                className="p-2.5 text-rose-400 hover:text-rose-600 hover:bg-rose-50 rounded-full transition-colors cursor-pointer flex items-center gap-1.5 group ml-auto"
+                                whileTap={{ scale: 0.8 }}
+                                aria-label={`Remove ${item.product.name} from cart`}
+                                title="Remove item"
+                              >
+                                <Trash2 className="w-[18px] h-[18px] group-hover:scale-110 transition-transform duration-200" />
+                              </motion.button>
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between mt-3">
-                            {/* Qty Controls */}
-                            <div className="flex items-center gap-2 bg-stone-50 rounded-full p-1 border border-stone-100 shadow-sm">
-                              <button
-                                onClick={() =>
-                                  updateQty(idx, item.quantity - 1)
-                                }
-                                className="p-1.5 text-rose-500 hover:bg-rose-100 rounded-full transition-colors cursor-pointer"
-                                aria-label={`Decrease quantity of ${item.product.name}`}
-                              >
-                                <Minus className="w-4 h-4" />
-                              </button>
-                              <span
-                                className="text-sm font-extrabold w-6 text-center select-none text-stone-700"
-                                aria-live="polite"
-                              >
-                                {item.quantity}
-                              </span>
-                              <button
-                                onClick={() =>
-                                  updateQty(idx, item.quantity + 1)
-                                }
-                                className="p-1.5 text-emerald-500 hover:bg-emerald-100 rounded-full transition-colors cursor-pointer"
-                                aria-label={`Increase quantity of ${item.product.name}`}
-                              >
-                                <Plus className="w-4 h-4" />
-                              </button>
-                            </div>
-
-                            {/* Remove */}
-                            <button
-                              onClick={() => removeItem(idx)}
-                              className="p-2.5 text-rose-400 hover:text-rose-600 hover:bg-rose-50 rounded-full transition-colors cursor-pointer flex items-center gap-1.5 group ml-auto"
-                              aria-label={`Remove ${item.product.name} from cart`}
-                              title="Remove item"
-                            >
-                              <Trash2 className="w-[18px] h-[18px] group-hover:scale-110 transition-transform" />
-                            </button>
+                          <div className="text-right">
+                            <span className="font-extrabold text-stone-900 text-sm">
+                              {formatPrice(item.product.price * item.quantity)}
+                            </span>
                           </div>
-                        </div>
-
-                        <div className="text-right">
-                          <span className="font-extrabold text-stone-900 text-sm">
-                            {formatPrice(item.product.price * item.quantity)}
-                          </span>
-                        </div>
-                      </div>
-                    ))
+                        </motion.div>
+                      ))}
+                    </AnimatePresence>
                   )}
                 </div>
 
                 {/* Footer Checkout */}
                 {items.length > 0 && (
-                  <div className="p-4 border-t border-stone-100 bg-stone-50/50">
+                  <motion.div
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    className="p-5 border-t border-stone-100 bg-stone-50/50"
+                  >
                     <div className="flex justify-between items-end mb-4">
                       <span className="text-stone-500 font-medium">
                         Subtotal
@@ -315,7 +372,7 @@ export default function CartDrawer() {
                     <div className="space-y-3">
                       <button
                         onClick={() => checkoutViaWhatsApp(false)}
-                        className="w-full flex justify-center items-center gap-3 py-4 px-6 rounded-2xl font-extrabold text-white text-[15px] sm:text-base tracking-tight shadow-lg shadow-[#25D366]/30 transition-all hover:-translate-y-1 hover:shadow-[#25D366]/40 active:scale-95"
+                        className="w-full flex justify-center items-center gap-3 py-4 px-6 rounded-2xl font-extrabold text-white text-[15px] sm:text-base tracking-tight shadow-lg shadow-[#25D366]/30 transition-all ios-magnetic"
                         style={{
                           background:
                             "linear-gradient(135deg, #25D366, #128C7E)",
@@ -332,9 +389,9 @@ export default function CartDrawer() {
 
                       <button
                         onClick={() => setShowQR(true)}
-                        className="w-full flex justify-center items-center gap-2 py-3.5 px-6 rounded-2xl font-extrabold text-stone-900 bg-white border border-stone-200 text-sm tracking-tight shadow-sm hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-all active:scale-95 group"
+                        className="w-full flex justify-center items-center gap-2 py-3.5 px-6 rounded-2xl font-extrabold text-stone-900 bg-white border border-stone-200 text-sm tracking-tight shadow-sm hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-all ios-press group"
                       >
-                        <QrCode className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                        <QrCode className="w-5 h-5 group-hover:scale-110 transition-transform duration-200" />
                         Pay Instantly via QR
                       </button>
                     </div>
@@ -342,7 +399,7 @@ export default function CartDrawer() {
                     <p className="text-center text-xs text-stone-400 mt-4 leading-relaxed">
                       Taxes and shipping calculated on WhatsApp.
                     </p>
-                  </div>
+                  </motion.div>
                 )}
               </>
             )}

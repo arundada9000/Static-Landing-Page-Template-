@@ -215,7 +215,7 @@ function ImageUrlInput({
             type="url"
             value={value}
             onChange={handleChange}
-            placeholder={`Image ${index + 1} URL — e.g. https://images.unsplash... or Cloudinary console URL`}
+            placeholder={`Image ${index + 1} URL, e.g. https://images.unsplash... or Cloudinary console URL`}
             className="w-full px-3 py-2.5 bg-white border border-stone-200 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-400 pr-10"
           />
           {value && (
@@ -325,7 +325,7 @@ export default function DataEntryPage() {
         if (ae) setAgencyEmail(ae);
         if (aw) setAgencyWhatsapp(aw);
       } else {
-        // Fresh start — load everything from allProducts
+        // Fresh start, load everything from allProducts
         setProducts(allProducts.map(toFormProduct) as unknown as FormProduct[]);
       }
     } catch { /* ignore */ }
@@ -453,7 +453,7 @@ export default function DataEntryPage() {
       navigator.clipboard.writeText(generatedCode).catch(() => {});
 
       // Step 3: Open mailto with a short body (full code is too large for mailto URLs)
-      const subject = `Product Catalog — ${products.length} Products [${domain}]`;
+      const subject = `Product Catalog, ${products.length} Products [${domain}]`;
       const body =
         `Hello SajiloDigital,\n\n` +
         `Verified Passcode: ${passcode}\n` +
@@ -487,13 +487,13 @@ export default function DataEntryPage() {
 
       // Step 3: Open WhatsApp with a short intro (wa.me links have ~2000 char limits)
       const summary = products
-        .map((p, i) => `${i + 1}. ${p.name} — ${currency}${parseFloat(p.price || "0").toLocaleString()} (${p.category})`)
+        .map((p, i) => `${i + 1}. ${p.name}, ${currency}${parseFloat(p.price || "0").toLocaleString()} (${p.category})`)
         .join("\n");
       const msg =
-        `*Product Catalog Update* 📦\n` +
+        `*Product Catalog Update*\n` +
         `From: ${domain} | Passcode: ${passcode}\n\n` +
         `*${products.length} Products:*\n${summary}\n\n` +
-        `✅ The full allProducts.ts code is ready.\n` +
+        `The full allProducts.ts code is ready.\n` +
         `I will paste it in the next message (copied to clipboard).`;
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
 
@@ -819,7 +819,7 @@ export default function DataEntryPage() {
               <div>
                 <p className="text-xs font-bold text-amber-800 mb-1">Free Image Hosting</p>
                 <p className="text-[11px] text-amber-700 leading-relaxed">
-                  This is a static site — paste a public image URL. Use these free hosts:
+                  This is a static site, paste a public image URL. Use these free hosts:
                 </p>
                 <ul className="mt-2 space-y-1">
                   {[
@@ -950,7 +950,7 @@ export default function DataEntryPage() {
               {/* Form header */}
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-extrabold text-stone-900">
-                  {editingUid ? "✏️ Edit Product" : "➕ Add New Product"}
+                  {editingUid ? "Edit Product" : "Add New Product"}
                 </h2>
                 {editingUid && (
                   <button onClick={cancelEdit} className="flex items-center gap-1.5 text-sm text-stone-500 hover:text-stone-900 font-bold transition-colors">
@@ -1104,7 +1104,7 @@ export default function DataEntryPage() {
                   </div>
                   <div>
                     <label className="block text-xs font-bold text-stone-600 mb-1.5">
-                      Original Price <span className="text-stone-400 font-normal">(optional — shows as strikethrough)</span>
+                      Original Price <span className="text-stone-400 font-normal">(optional, shows as strikethrough)</span>
                     </label>
                     <input
                       type="number"
@@ -1153,7 +1153,7 @@ export default function DataEntryPage() {
                   </button>
                 )}
                 <p className="text-[11px] text-stone-400 mt-3">
-                  💡 First image is the cover shown on listing cards. Upload to{" "}
+                  First image is the cover shown on listing cards. Upload to{" "}
                   <a href="https://imgbb.com" target="_blank" rel="noopener noreferrer" className="underline">ImgBB</a>{" "}
                   or{" "}
                   <a href="https://cloudinary.com" target="_blank" rel="noopener noreferrer" className="underline">Cloudinary</a>{" "}
@@ -1178,7 +1178,7 @@ export default function DataEntryPage() {
                         <input
                           value={f}
                           onChange={(e) => updateFeature(idx, e.target.value)}
-                          placeholder={`Feature ${idx + 1} — e.g. "Scratch-resistant sapphire crystal"`}
+                          placeholder={`Feature ${idx + 1}, e.g. "Scratch-resistant sapphire crystal"`}
                           className="flex-1 px-3 py-2.5 border border-stone-200 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none"
                         />
                         {current.features.length > 1 && (

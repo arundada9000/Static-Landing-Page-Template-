@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { Sparkles, Eye, Target, Zap, HandHeart, ArrowDown } from "lucide-react";
+import { Eye, Target, Zap, HandHeart } from "lucide-react";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { aboutContent } from "@/config/content";
@@ -19,14 +19,6 @@ export default function AboutPage() {
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-
-  const floatingOrbs = [
-    { size: 320, x: "5%", y: "10%", delay: 0, duration: 8 },
-    { size: 200, x: "75%", y: "60%", delay: 1.5, duration: 10 },
-    { size: 150, x: "55%", y: "15%", delay: 0.8, duration: 7 },
-    { size: 100, x: "20%", y: "70%", delay: 2, duration: 9 },
-    { size: 80, x: "88%", y: "20%", delay: 0.3, duration: 6 },
-  ];
 
   return (
     <div
@@ -58,48 +50,10 @@ export default function AboutPage() {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to bottom, rgba(30,27,75,0.72) 0%, rgba(55,48,163,0.55) 60%, rgba(30,27,75,0.85) 100%)",
+                  "linear-gradient(to bottom, rgba(30,27,75,0.65) 0%, rgba(30,27,75,0.5) 50%, rgba(30,27,75,0.8) 100%)",
               }}
             />
           </motion.div>
-
-          {/* Animated floating orbs */}
-          {floatingOrbs.map((orb, i) => (
-            <motion.div
-              key={i}
-              className="absolute rounded-full pointer-events-none"
-              style={{
-                width: orb.size,
-                height: orb.size,
-                left: orb.x,
-                top: orb.y,
-                background:
-                  "radial-gradient(circle, color-mix(in srgb, var(--color-accent) 25%, transparent) 0%, transparent 70%)",
-                filter: "blur(40px)",
-              }}
-              animate={{
-                y: [0, -30, 0],
-                x: [0, 15, 0],
-                scale: [1, 1.08, 1],
-              }}
-              transition={{
-                duration: orb.duration,
-                delay: orb.delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-          ))}
-
-          {/* Animated grid lines */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
 
           {/* Hero content */}
           <motion.div
@@ -111,30 +65,15 @@ export default function AboutPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
             >
-              <motion.span
-                className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase mb-6 px-4 py-1.5 bg-white/10 rounded-full border border-white/20 backdrop-blur-sm"
-                style={{ color: "var(--color-accent)" }}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                Our Story &amp; Heritage
-              </motion.span>
-
               <motion.h1
                 className="text-5xl md:text-6xl lg:text-8xl font-extrabold tracking-tight mb-8 leading-tight"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.3 }}
+                transition={{ duration: 0.7, delay: 0.2 }}
               >
                 About{" "}
                 <span
-                  className="text-transparent bg-clip-text"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, var(--color-accent-light), var(--color-accent))",
-                  }}
+                  className="text-white"
                 >
                   {siteConfig.name}
                 </span>
@@ -144,30 +83,10 @@ export default function AboutPage() {
                 className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto leading-relaxed font-medium"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.45 }}
+                transition={{ duration: 0.7, delay: 0.35 }}
               >
                 {siteConfig.description}
               </motion.p>
-
-              {/* Scroll indicator */}
-              <motion.div
-                className="mt-14 flex flex-col items-center gap-2 text-white/50 text-xs tracking-widest uppercase"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 0.5 }}
-              >
-                <span>Scroll to explore</span>
-                <motion.div
-                  animate={{ y: [0, 8, 0] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 1.5,
-                    ease: "easeInOut",
-                  }}
-                >
-                  <ArrowDown className="w-4 h-4" />
-                </motion.div>
-              </motion.div>
             </motion.div>
           </motion.div>
         </section>
@@ -316,7 +235,7 @@ export default function AboutPage() {
                       <strong style={{ color: "var(--color-primary)" }}>
                         globally recognized premium brand
                       </strong>{" "}
-                      — bringing extraordinary quality into the hands of
+                      , bringing extraordinary quality into the hands of
                       discerning customers everywhere.
                     </>
                   ),
@@ -416,7 +335,7 @@ export default function AboutPage() {
               </motion.div>
             </a>
             <p className="text-xs text-stone-400 mt-3">
-              Premium web solutions for businesses in Nepal and beyond —{" "}
+              Premium web solutions for businesses in Nepal and beyond,{" "}
               <a
                 href={siteConfig.agency.url}
                 target="_blank"

@@ -35,6 +35,8 @@ export default function AboutShort() {
                 src={aboutContent.aboutImage}
                 alt={aboutContent.aboutImageAlt}
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                quality={80}
                 className="object-cover"
               />
             </div>
@@ -59,28 +61,10 @@ export default function AboutShort() {
             className="w-full lg:w-1/2 space-y-8"
           >
             <div>
-              <span
-                className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full border"
-                style={{
-                  color: "var(--color-primary)",
-                  backgroundColor: "var(--color-primary-50)",
-                  borderColor: "var(--color-primary-100)",
-                }}
-              >
-                {aboutContent.badge}
-              </span>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-stone-900 leading-tight">
                 {aboutContent.headlineStart}
                 <br />
-                <span
-                  className="text-transparent bg-clip-text"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, var(--color-primary), var(--color-primary-dark))",
-                  }}
-                >
-                  {aboutContent.headlineHighlight}
-                </span>
+                <span style={{ color: "var(--color-primary)" }}>{aboutContent.headlineHighlight}</span>
               </h2>
             </div>
 

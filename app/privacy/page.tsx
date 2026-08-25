@@ -1,22 +1,18 @@
 "use client";
 
-import { useRef } from "react";
 import { siteConfig } from "@/config/site";
 import {
-  ShieldAlert,
   Cookie,
   UserCheck,
   Share2,
   Scale,
   Clock,
   Mail,
-  ArrowDown,
 } from "lucide-react";
 import { FadeIn } from "../components/FadeIn";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 
 export default function PrivacyPage() {
   const lastUpdated = new Date().toLocaleDateString("en-US", {
@@ -24,15 +20,6 @@ export default function PrivacyPage() {
     day: "numeric",
     year: "numeric",
   });
-
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   const sections = [
     {
@@ -65,14 +52,6 @@ export default function PrivacyPage() {
       title: "6. Contact Us",
       icon: <Mail className="w-5 h-5" />,
     },
-  ];
-
-  const floatingOrbs = [
-    { size: 380, x: "70%", y: "-5%", delay: 0, dur: 10 },
-    { size: 240, x: "-5%", y: "50%", delay: 1.0, dur: 12 },
-    { size: 160, x: "40%", y: "70%", delay: 0.7, dur: 8 },
-    { size: 100, x: "85%", y: "65%", delay: 2.0, dur: 7 },
-    { size: 75, x: "15%", y: "15%", delay: 0.4, dur: 6 },
   ];
 
   const contentSections = [
@@ -158,149 +137,25 @@ export default function PrivacyPage() {
       <Navbar />
 
       <main className="flex-1">
-        {/* ── Hero Banner ── */}
+        {/* Hero */}
         <section
-          ref={heroRef}
-          className="relative overflow-hidden text-white min-h-screen flex items-center justify-center"
+          className="text-white pt-32 pb-20 lg:pt-40 lg:pb-24"
+          style={{ backgroundColor: "var(--color-primary-dark)" }}
         >
-          {/* Parallax BG */}
-          <motion.div
-            className="absolute inset-0 will-change-transform"
-            style={{ y: bgY }}
-          >
-            <Image
-              src="/images/privacy-hero-bg.jpeg"
-              alt="Privacy page background"
-              fill
-              className="object-cover object-center"
-              priority
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(to bottom right, rgba(15,14,60,0.82) 0%, rgba(55,48,163,0.58) 50%, rgba(15,14,60,0.90) 100%)",
-              }}
-            />
-          </motion.div>
-
-          {/* Floating orbs */}
-          {floatingOrbs.map((orb, i) => (
-            <motion.div
-              key={i}
-              className="absolute rounded-full pointer-events-none"
-              style={{
-                width: orb.size,
-                height: orb.size,
-                left: orb.x,
-                top: orb.y,
-                background:
-                  "radial-gradient(circle, color-mix(in srgb, var(--color-accent) 18%, transparent) 0%, transparent 70%)",
-                filter: "blur(55px)",
-              }}
-              animate={{ y: [0, -25, 0], x: [0, -20, 0], scale: [1, 1.09, 1] }}
-              transition={{
-                duration: orb.dur,
-                delay: orb.delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-          ))}
-
-          {/* Subtle hexagonal pattern overlay */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-5"
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpolygon points='28,2 54,16 54,44 28,58 2,44 2,16' fill='none' stroke='white' stroke-width='0.8'/%3E%3C/svg%3E\")",
-              backgroundSize: "56px 100px",
-            }}
-          />
-
-          {/* Grid lines */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
-
-          {/* Content */}
-          <motion.div
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center py-32"
-            style={{ y: textY, opacity }}
-          >
-            {/* Icon badge */}
-            <motion.div
-              className="inline-flex items-center justify-center p-4 rounded-3xl mb-8 relative overflow-hidden"
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, ease: "backOut" }}
-              whileHover={{ scale: 1.08 }}
-            >
-              <div
-                className="absolute inset-0 opacity-25"
-                style={{ backgroundColor: "var(--color-accent)" }}
-              />
-              <div className="absolute inset-0 backdrop-blur-md" />
-              <ShieldAlert
-                className="w-10 h-10 relative z-10"
-                style={{ color: "var(--color-accent-light)" }}
-              />
-            </motion.div>
-
-            <motion.h1
-              className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 text-white"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-            >
-              Privacy Policy
-            </motion.h1>
-
-            <motion.p
-              className="text-xl text-white/70 max-w-2xl mx-auto mb-8"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-            >
-              We value your privacy and are committed to protecting your
-              personal data transparently and securely.
-            </motion.p>
-
-            <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-white/80 text-sm font-medium"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-            >
-              <Clock className="w-4 h-4" />
-              Last Updated: {lastUpdated}
-            </motion.div>
-
-            {/* Scroll hint */}
-            <motion.div
-              className="mt-14 flex flex-col items-center gap-2 text-white/40 text-xs tracking-widest uppercase"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1, duration: 0.5 }}
-            >
-              <span>We care about your data</span>
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 1.5,
-                  ease: "easeInOut",
-                }}
-              >
-                <ArrowDown className="w-4 h-4" />
-              </motion.div>
-            </motion.div>
-          </motion.div>
+          <div className="max-w-4xl mx-auto px-4 text-center">
+            <FadeIn>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+                Privacy Policy
+              </h1>
+              <p className="text-base md:text-lg text-white/60 max-w-xl mx-auto mb-6">
+                We value your privacy and are committed to protecting your personal data transparently and securely.
+              </p>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.06] text-white/70 text-sm font-medium">
+                <Clock className="w-4 h-4" />
+                Last Updated: {lastUpdated}
+              </div>
+            </FadeIn>
+          </div>
         </section>
 
         {/* ── Content Section ── */}
@@ -433,12 +288,12 @@ export default function PrivacyPage() {
                           {[
                             {
                               href: `mailto:${siteConfig.contact.email}`,
-                              emoji: "📧",
+                              icon: "Email",
                               label: siteConfig.contact.email,
                             },
                             {
                               href: `tel:${siteConfig.contact.phone}`,
-                              emoji: "📞",
+                              icon: "Phone",
                               label: siteConfig.contact.phone,
                             },
                           ].map((item, i) => (
@@ -453,7 +308,7 @@ export default function PrivacyPage() {
                               transition={{ type: "spring", stiffness: 300 }}
                             >
                               <span style={{ color: "var(--color-primary)" }}>
-                                {item.emoji}
+                                {item.icon}
                               </span>
                               <span className="font-bold text-stone-900">
                                 {item.label}

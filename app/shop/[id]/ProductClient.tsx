@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Check, ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
@@ -14,7 +13,6 @@ import { toast } from "sonner";
 import ShareProduct from "../../components/ShareProduct";
 
 export default function ProductClient({ product }: { product: ShopProduct }) {
-  const router = useRouter();
   const { addItem, openCart } = useCart();
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -142,7 +140,6 @@ export default function ProductClient({ product }: { product: ShopProduct }) {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
                   priority
-                  fetchPriority="high"
                   quality={85}
                 />
               </motion.div>
@@ -188,7 +185,7 @@ export default function ProductClient({ product }: { product: ShopProduct }) {
                   onClick={() => setActiveImageIdx(idx)}
                   aria-label={`View image ${idx + 1} of ${product.name}`}
                   className={`relative w-24 h-24 rounded-2xl overflow-hidden shrink-0 transition-all duration-300 border-2 cursor-pointer ${activeImageIdx === idx
-                    ? "border-[#4F46E5] ring-2 ring-[#4F46E5]/20 shadow-md scale-105"
+                    ? "border-[var(--color-primary)] ring-2 ring-[var(--color-primary)]/20 shadow-md scale-105"
                     : "border-transparent opacity-60 hover:opacity-100 bg-stone-200"
                     }`}
                 >
@@ -203,11 +200,6 @@ export default function ProductClient({ product }: { product: ShopProduct }) {
         <FadeIn direction="left" className="flex flex-col">
           {/* Title & Price */}
           <div className="mb-8">
-            {product.badge && (
-              <span className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-stone-900 text-white mb-4">
-                {product.badge}
-              </span>
-            )}
             <div className="flex justify-between items-start gap-4">
               <h1 className="text-4xl md:text-5xl font-extrabold text-stone-900 leading-tight mb-4">
                 {product.name}
@@ -220,9 +212,7 @@ export default function ProductClient({ product }: { product: ShopProduct }) {
               <div
                 className="px-6 py-3 rounded-[1.75rem] flex items-center justify-center text-white shadow-lg"
                 style={{
-                  background: (product.originalPrice && product.originalPrice > product.price)
-                    ? "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))"
-                    : "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))"
+                  background: "linear-gradient(135deg, var(--color-primary), var(--color-primary-dark))"
                 }}
               >
                 <span className="text-2xl md:text-3xl font-black tracking-tight">{formatPrice(product.price)}</span>
@@ -282,7 +272,7 @@ export default function ProductClient({ product }: { product: ShopProduct }) {
                           onClick={() => handleOptionSelect(option.id, choice)}
                           aria-label={`Select ${option.name}: ${choice}`}
                           aria-pressed={isSelected}
-                          className={`px-6 py-3 rounded-xl text-sm font-bold transition-all border outline-none cursor-pointer focus:ring-4 focus:ring-[#4F46E5]/20 ${isSelected
+                          className={`px-6 py-3 rounded-xl text-sm font-bold transition-all border outline-none cursor-pointer focus:ring-4 focus:ring-[var(--color-primary)]/20 ${isSelected
                             ? "bg-stone-900 text-white border-stone-900 shadow-md"
                             : "bg-white text-stone-600 border-stone-200 hover:border-stone-400 hover:bg-stone-50"
                             }`}
@@ -363,7 +353,7 @@ export default function ProductClient({ product }: { product: ShopProduct }) {
           </div>
 
           {/* Mobile Sticky Bar */}
-          <div className="fixed bottom-15 left-0 w-full bg-white/80 backdrop-blur-xl border-t border-stone-200/60 p-4 z-40 sm:hidden flex flex-row gap-2 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+          <div className="fixed bottom-[60px] left-0 w-full bg-white/80 backdrop-blur-xl border-t border-stone-200/60 p-4 z-40 sm:hidden flex flex-row gap-2 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
             <div className="w-[46px] shrink-0">
               <ShareProduct productTitle={product.name} />
             </div>
