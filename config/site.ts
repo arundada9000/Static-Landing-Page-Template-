@@ -1,94 +1,63 @@
 /**
- * ============================================================
- *  SITE CONFIGURATION - Edit this file to rebrand the site
- *  for a new client. No other files need to be touched for
- *  basic branding changes.
- * ============================================================
+ * Everything about the shop that is not a product lives here.
+ * Products are in data/catalogue.json, articles in content/blog.
  */
 
 export const siteConfig = {
-  /** The brand / company name shown in the header & footer */
-  name: "THE SHOP",
-
-  /** One-line brand tagline shown in footer */
-  tagline: "The Exceptional",
-
-  /** Meta description for SEO */
+  name: "Sajilo Store",
+  nameNe: "सजिलो स्टोर",
+  tagline: "Your corner shop, minus the walk",
   description:
-    "Discover premium-quality products engineered for those who demand the best. THE SHOP combines breakthrough innovation with timeless craftsmanship.",
+    "An online corner shop from Nepal. Pick things off the shelf, haggle with the shopkeeper, and send your bill on WhatsApp. No account and no online payment form.",
+  /**
+   * The one address search engines should know. It is written out on purpose:
+   * Vercel's own variable prefers any custom domain attached to the project.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://static-landing-page-template.vercel.app").replace(/\/$/, ""),
+  googleVerification: "pCI23x8QkqEkm14y5vcYidDqNBFz646fRm5d15_hts4",
+  repo: "https://github.com/arundada9000/Static-Landing-Page-Template-",
 
-  /** Canonical URL of the deployed site */
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://statictemplate.sajilodigital.com.np",
-
-  /** Open Graph / Twitter card image (place in /public/images/) */
-  ogImage: "/images/og-image.png",
-
-  /** Logo - use a circular image at /public/images/circular-logo.png
-   *  OR set to null to render the text monogram logo instead */
-  logoSrc: "/images/SajiloDigital.png" as string | null,
-
-  /** SEO keywords */
-  keywords: [
-    "THE SHOP",
-    "premium products",
-    "luxury goods",
-    "high quality craftsmanship",
-    "innovative design",
-    "premium lifestyle",
-    "ecommerce",
-    "online store",
-    "shop online",
-  ],
-
-  /** Contact information */
   contact: {
-    phone: "+977-9811420975",
+    phone: "+977 9811420975",
+    /** International format, digits only. Orders are sent here. */
+    whatsapp: "9779811420975",
     email: "arunneupane0000@gmail.com",
-    address: "Butwal-11, Devinagar , Nepal",
-    /** WhatsApp number in full international format without + or spaces */
-    whatsapp: "+977-9811420975",
+    address: "Kirtipur, Kathmandu, Nepal",
   },
 
-  /** Social media links */
-  social: {
-    facebook: "https://facebook.com/arundada9000",
-    instagram: "https://instagram.com/arundada9000",
-    youtube: "https://youtube.com/@arundada9000",
-    linkedin: "https://linkedin.com/arundada9000",
-    twitter: "https://x.com/arundada9000",
-    tiktok: "https://tiktok.com/@arundada9000",
-  },
+  /** Most the haggling game will ever knock off, as a share of the price. 0 closes the game. */
+  maxHaggle: 0.12,
 
-  /** Agency credit (SajiloDigital) */
-  agency: {
-    name: "SajiloDigital",
-    url: "https://sajilodigital.com.np",
-  },
+  /**
+   * Payment QR codes, shown in the khata once an order has been sent.
+   * Leave empty and the shop sends its QR in the chat instead.
+   * Example: { name: "eSewa", owner: "Name on the account", image: "/pay/esewa.png" }
+   */
+  qrPayments: [] as { name: string; owner: string; image: string }[],
 
-  /** QR Payment options for the checkout flow */
-  qrPayments: [
-    { name: "eSewa", imageSrc: "/images/qr1.jpeg" },
-    { name: "Khalti", imageSrc: "/images/qr2.jpeg" },
+  /** Key for the contact form (web3forms.com). Public by design. */
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "a70b99ba-e904-480f-9f8b-e420787fbc0d",
+};
+
+export const developer = {
+  name: "Arun Neupane",
+  handle: "arundada9000",
+  role: "Frontend developer and UI/UX designer",
+  place: "Kirtipur, Kathmandu, Nepal",
+  email: "arunneupane0000@gmail.com",
+  site: "https://arundada9000.vercel.app",
+  quote: "I like to code till I don't like to code. (It never happens.)",
+  social: [
+    { name: "Portfolio", href: "https://arundada9000.vercel.app" },
+    { name: "GitHub", href: "https://github.com/arundada9000" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/arundada9000" },
+    { name: "X", href: "https://x.com/arundada9000" },
+    { name: "YouTube", href: "https://www.youtube.com/@arundada9000" },
+    { name: "Instagram", href: "https://www.instagram.com/arundada9000" },
+    { name: "Facebook", href: "https://www.facebook.com/arundada9000" },
+    { name: "TikTok", href: "https://www.tiktok.com/@arundada9000" },
   ],
 };
 
-// ─── Navigation Links ────────────────────────────────────────────────────────
-
-export const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Products", href: "/#products" },
-  { label: "Benefits", href: "/#benefits" },
-  { label: "Process", href: "/#process" },
-  { label: "Contact", href: "/contact" },
-];
-
-export const mobileNavLinks = [
-  { label: "Home", href: "/", icon: "Home" as const },
-  { label: "Products", href: "/#products", icon: "Package" as const },
-  { label: "Shop", href: "/shop", icon: "ShoppingBag" as const },
-  { label: "About", href: "/about", icon: "Info" as const },
-  { label: "Contact", href: "/contact", icon: "Phone" as const },
-];
+export const waLink = (text: string) =>
+  `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`;
