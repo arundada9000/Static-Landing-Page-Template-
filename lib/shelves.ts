@@ -1,0 +1,25 @@
+export interface Shelf { slug: string; name: string; categories: string[]; line: string; about: string; colour: string }
+export const shelves: Shelf[] = [
+  { slug: "flowers", name: "Flowers", categories: ["Flowers"], colour: "#C93A6B",
+    line: "Cut, potted and dried",
+    about: "Bouquets, potted plants and dried stems. Cut flowers change with the season, so ask for a photo of the day's stems before you settle on one." },
+  { slug: "gifts", name: "Gifts and watches", categories: ["Gifts", "Jewellery", "Watches"], colour: "#B4530F",
+    line: "For people who say they want nothing",
+    about: "Rings, bracelets, albums, hampers and watches. If it is for a birthday, hang the date on the patro first and the shop will nudge you in time." },
+  { slug: "wear", name: "Wear and carry", categories: ["Apparel", "Footwear", "Bags", "Accessories"], colour: "#2C5AA8",
+    line: "Clothes, shoes and bags",
+    about: "Knitwear, coats, boots, bags and the small leather things that go in them. Sizes are on each page. Between two sizes, ask for the measurements." },
+  { slug: "tech", name: "Plugged in", categories: ["Electronics"], colour: "#6A3FA0",
+    line: "Anything with a charger",
+    about: "Headphones, keyboards, screens and a power station for load-shedding evenings. Check the plug and voltage in the chat before you pay." },
+  { slug: "home", name: "Home", categories: ["Home & Living", "Furniture"], colour: "#3B7A3E",
+    line: "From a mug to a sofa",
+    about: "Kitchen things, lamps, rugs and furniture. Big pieces need a truck, so tell the shop your area and floor and it will quote the delivery first." },
+  { slug: "pantry", name: "Pantry", categories: ["Groceries"], colour: "#8A6A00",
+    line: "Things that get eaten",
+    about: "Coffee, olive oil and a sourdough starter that needs feeding like a pet. Ask for the date on the packet if it matters to you." },
+  { slug: "outside", name: "Move and outdoors", categories: ["Outdoor", "Fitness"], colour: "#0C7285",
+    line: "For knees and hills",
+    about: "A hammock, a yoga mat and a treadmill that folds away. Small shelf, honest one." },
+];
+export const shelfOf = (category: string) => shelves.find((s) => s.categories.includes(category)) ?? shelves[1];
