@@ -1,51 +1,23 @@
 import type { NextConfig } from "next";
-
-const securityHeaders = [
-  { key: "X-DNS-Prefetch-Control", value: "on" },
+const headers = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "X-XSS-Protection", value: "1; mode=block" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
-
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  compress: true,
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "*.unsplash.com" },
-    ],
-  },
+  images: { loader: "custom", loaderFile: "./lib/loader.ts", deviceSizes: [420, 640, 828, 1080, 1440, 1920], imageSizes: [96, 160, 240, 320] },
   async headers() {
     return [
-      {
-        source: "/(.*)",
-        headers: securityHeaders,
-      },
-      {
-        source: "/manifest.json",
-        headers: [
-          { key: "Content-Type", value: "application/manifest+json" },
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
-      {
-        source: "/icons/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
-      {
-        source: "/images/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=86400" },
-        ],
-      },
+      { source: "/(.*)", headers },
+      { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
+      { source: "/icons/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
     ];
   },
+  async redirects() {
+    return [{ source: "/data-entry", destination: "/stockroom", permanent: true }, { source: "/cart", destination: "/shop", permanent: false }, { source: "/manifest.json", destination: "/manifest.webmanifest", permanent: true }];
+  },
 };
-
 export default nextConfig;
