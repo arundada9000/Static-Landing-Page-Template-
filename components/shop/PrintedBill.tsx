@@ -1,0 +1,6 @@
+/** The four steps of buying, printed as you reach them */
+const rows = [["1  Pick", "Tap a price tag. The thing drops in your jhola."], ["2  Haggle", "If you feel like it. He is softer than he looks."], ["3  Tear", "Your bill opens in WhatsApp, already written."], ["4  Pay", "Only after a person confirms the stock, the delivery and the price."]];
+export default function PrintedBill() {
+  return <div className="relative mx-auto w-full max-w-sm"><div className="relative z-[2] rounded-xl bg-[#20302f] p-3 pb-2 shadow-xl"><div className="flex items-center gap-2"><i className="size-2.5 rounded-full bg-[#5fe08f]" /><span className="font-bill text-[.85rem] text-white">READY</span></div><div className="mt-2 h-2.5 rounded-full bg-black" /></div>
+    <div className="-mt-1.5 px-4"><div data-in="feed" className="bill text-[.95rem]! drop-shadow-lg"><p className="text-center font-sign text-[1.6rem]">How it works</p><div className="dash" /><ol className="space-y-3">{rows.map(([a, b]) => <li key={a}><b className="whitespace-pre">{a}</b><br />{b}</li>)}</ol><div className="dash" /><p className="flex justify-between"><span>Accounts needed</span><span>0</span></p><p className="flex justify-between"><span>Card forms</span><span>0</span></p><p className="mt-3 text-center">*** dhanyabad ***</p></div></div></div>;
+}

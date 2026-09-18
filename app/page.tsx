@@ -1,48 +1,29 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import AboutShort from "./components/AboutShort";
-import Trust from "./components/Trust";
-import Products from "./components/Products";
-import Benefits from "./components/Benefits";
-import Process from "./components/Process";
-import FAQ from "./components/FAQ";
-import CTA from "./components/CTA";
-import Footer from "./components/Footer";
+import { ViewTransition } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getProduct, listed, onShelf, toItem } from "@/lib/catalogue";
+import { shelves } from "@/lib/shelves"; import { faq } from "@/lib/faq"; import { faqLd, meta, personLd, storeLd } from "@/lib/seo"; import { siteConfig as s, developer } from "@/config/site"; import { posts } from "@/lib/blog"; import { plural } from "@/lib/format";
+import Shopfront from "@/components/shop/Shopfront"; import Journey from "@/components/shop/Journey"; import PrintedBill from "@/components/shop/PrintedBill"; import Goods from "@/components/shop/Goods"; import HaggleBooth from "@/components/shop/HaggleBooth"; import NextDates from "@/components/shop/NextDates"; import JsonLd from "@/components/shell/JsonLd"; import Icon from "@/components/art/Icon"; import Faq from "@/components/shop/Faq"; import PostCard from "@/components/shop/PostCard"; import Photo from "@/components/shop/Photo";
 
-import { faqItems } from "@/config/content";
-
+export const metadata: Metadata = { ...meta({ title: `${s.name}: ${s.tagline.toLowerCase()}`, description: s.description, path: "/" }), title: { absolute: `${s.name}: ${s.tagline.toLowerCase()}` } };
+const front = ["tulip-trio", "electric-guitar", "polarized-aviators", "leather-journal", "wireless-anc-headphones", "handmade-ceramic-vase", "organic-coffee-beans", "the-shop-elite", "minimalist-backpack", "succulent-garden", "mechanical-keyboard", "stainless-steel-water-bottle"];
 export default function Home() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
+  const pick = (ids: string[]) => ids.map(getProduct).filter((p) => !!p).map(toItem);
+  const sale = listed.filter((p) => p.originalPrice).sort((a, b) => b.originalPrice! / b.price - a.originalPrice! / a.price).slice(0, 4).map(toItem);
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <Navbar />
-      <main>
-        <Hero />
-        <AboutShort />
-        <Trust />
-        <Products />
-        <Benefits />
-        <Process />
-        <FAQ />
-        <CTA />
-      </main>
-      <Footer />
-    </>
+    <ViewTransition enter="page" exit="page" default="none"><main id="main" data-front>
+      <JsonLd graph={[storeLd, personLd, { "@type": "WebSite", "@id": `${s.url}/#site`, url: s.url, name: s.name, alternateName: s.nameNe, inLanguage: "en", publisher: { "@id": `${s.url}/#store` }, potentialAction: { "@type": "SearchAction", target: `${s.url}/shop?q={search_term_string}`, "query-input": "required name=search_term_string" } }, faqLd(faq)]} />
+      <Shopfront goods={pick(front)} />
+      <section className="wrap mt-16 md:mt-24" aria-labelledby="sh"><div className="flex flex-wrap items-end justify-between gap-3"><h2 id="sh" className="text-[clamp(2rem,5vw,3rem)]">Seven shelves</h2><Link href="/shop" className="link inline-flex min-h-11 items-center">All {listed.length} things</Link></div>
+        <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-12 md:gap-4">{shelves.map((x, i) => { const list = onShelf(x.slug); return <li key={x.slug} style={{ "--i": i } as React.CSSProperties} className={["max-md:col-span-2 md:col-span-6", "md:col-span-3", "md:col-span-3", "md:col-span-3", "md:col-span-3", "md:col-span-3", "md:col-span-3"][i]}><Link href={`/shelf/${x.slug}`} data-scroll className="group relative block h-52 overflow-hidden rounded-xl text-white transition-transform active:scale-[.98] md:h-64" style={{ background: x.colour }}><Photo src={list[i % list.length].images[0]} alt="" fill sizes={i ? "(min-width:768px) 280px, 50vw" : "(min-width:768px) 570px, 100vw"} className="shelf-pic" /><i className="tile-shutter slats-big" aria-hidden="true" /><span className="absolute inset-x-0 bottom-0 block px-3.5 pt-2.5 pb-3 transition-[padding] duration-300 group-hover:pb-5" style={{ background: x.colour }}><b className="block font-sign text-[1.4rem] leading-tight font-normal">{x.name}</b><span className="flex items-center justify-between gap-2 text-[.95rem] leading-tight">{x.line}<Icon name="arrow" size={18} className="shrink-0 transition-transform group-hover:translate-x-1" /></span></span></Link></li>; })}</ul></section>
+      <section className="wrap mt-20 grid items-center gap-10 md:mt-28 md:grid-cols-2" aria-labelledby="how"><PrintedBill /><div className="md:order-first"><h2 id="how" className="text-[clamp(2rem,5vw,3.2rem)]">Bought the old way, from your phone</h2><div className="mt-4 space-y-4 text-[1.15rem]"><p>In a corner shop you point, you argue a little, and someone writes the total on a scrap of paper. We kept that, and dropped the queue.</p><p>There is no account to make and no card number to type. You send a bill, a person reads it, and nothing is owed until you both agree.</p></div><div className="mt-6 flex flex-wrap gap-3"><Link href="/help" className="btn">How to use the shop</Link><Link href="/blog/how-to-order-on-whatsapp" className="btn btn-plain">See a real bill</Link></div></div></section>
+      <Journey />
+      <HaggleBooth goods={pick(["electric-guitar", "handwoven-wool-rug", "wireless-anc-headphones", "the-shop-elite"])} />
+      <section className="wrap mt-20 md:mt-28" aria-labelledby="sale"><div className="flex flex-wrap items-end justify-between gap-3"><h2 id="sale" className="text-[clamp(2rem,5vw,3rem)]">The tag has been <span data-in="cross" className="crossed">crossed out</span></h2><Link href="/shop?sale=1" className="link inline-flex min-h-11 items-center">Everything on sale</Link></div><div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-5 lg:grid-cols-4">{sale.map((p, i) => <Goods key={p.id} p={p} i={i} />)}</div></section>
+      <NextDates />
+      <section className="wrap mt-20 md:mt-28" aria-labelledby="notes"><div className="flex flex-wrap items-end justify-between gap-3"><h2 id="notes" className="text-[clamp(2rem,5vw,3rem)]">Pinned to the notice board</h2><Link href="/blog" className="link inline-flex min-h-11 items-center">{plural(posts.length, "note")}</Link></div><div className="mt-6 grid gap-5 md:grid-cols-3">{posts.slice(0, 3).map((p, i) => <PostCard key={p.slug} p={p} i={i} />)}</div></section>
+      <section className="wrap mt-20 md:mt-28" aria-labelledby="faq"><h2 id="faq" className="mb-5 text-[clamp(2rem,5vw,3rem)]">Asked across the counter</h2><Faq list={faq} /></section>
+      <section className="wrap mt-20 md:mt-28"><Link href="/developer" className="group grid items-center gap-5 rounded-2xl border-[6px] border-[#7a4a22] bg-paper p-6 md:grid-cols-[1fr_auto] md:p-9"><div><h2 className="text-[clamp(1.7rem,4vw,2.5rem)]">The shop has a builder, and the builder has a wall</h2><p className="mt-2 max-w-2xl text-[1.1rem] text-soft">{developer.name} drew the shutter, taught Sahuji to argue and wrote every line of this. The certificate hangs in the back room, next to the clock.</p></div><span className="btn">Meet the developer<Icon name="arrow" size={19} className="transition-transform group-hover:translate-x-1" /></span></Link></section>
+    </main></ViewTransition>
   );
 }
