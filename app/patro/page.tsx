@@ -1,0 +1,3 @@
+import Page from "@/components/shell/Page"; import PatroWall from "@/components/shop/PatroWall"; import { crumbs, meta } from "@/lib/seo"; import JsonLd from "@/components/shell/JsonLd";
+export const metadata = meta({ title: "Patro: birthday and festival reminders", description: "Hang birthdays and anniversaries on the shop calendar, see Nepali festivals for 2027, and get reminded in time to buy a gift.", path: "/patro" });
+export default function Patro() { return <Page title="The patro on the wall" intro="A patro is the calendar hanging in every Nepali home and shop. This one remembers for you." trail={[["Patro", "/patro"]]}><JsonLd graph={[crumbs(["Patro", "/patro"])]} /><PatroWall /></Page>; }
