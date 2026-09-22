@@ -1,0 +1,3 @@
+import Page from "@/components/shell/Page"; import ScaleTable from "@/components/shop/ScaleTable"; import { meta } from "@/lib/seo"; import { listed } from "@/lib/catalogue";
+export const metadata = meta({ title: "Compare two things on the scale", description: "Put any two products on a balance scale and see the price gap and the labels side by side.", path: "/compare" });
+export default function Compare() { return <Page title="On the scale" intro="Two things, one balance. Hold any product and choose Put on the scale, or fill the pans here." trail={[["Compare", "/compare"]]}><ScaleTable features={Object.fromEntries(listed.map((p) => [p.id, p.features ?? []]))} /></Page>; }
