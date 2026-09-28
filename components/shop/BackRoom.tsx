@@ -1,0 +1,14 @@
+"use client";
+import { useState } from "react"; import { developer as d } from "@/config/site"; import { feel } from "@/lib/feel"; import { copy } from "@/lib/actions"; import Clock from "../shell/Clock"; import Icon from "../art/Icon"; import Logo from "../art/Logo"; import { flipLight } from "../shell/Boot";
+/** Bulb on a string. Pulling it really does change the light in the shop. */
+export function PullBulb() {
+  const [on, set] = useState(false);
+  return <button aria-label="Pull the light string" onClick={() => { set(true); setTimeout(() => set(false), 260); flipLight(); }} className="absolute top-0 right-8 z-10 h-44 w-16 md:right-24"><svg viewBox="0 0 64 176" className="h-full w-full" aria-hidden="true"><path d="M32 0v64" stroke="#20160f" strokeWidth="3" /><path d="M22 62h20v14H22z" fill="#20160f" /><circle cx="32" cy="94" r="20" fill="#fff" className="[[data-light=night]_&]:fill-[#ffdf7a]" stroke="#20160f" strokeWidth="3" /><path d="m25 86 4 8 3-7 3 7 4-8" fill="none" stroke="#b57800" strokeWidth="2.5" /><g className="transition-transform duration-200" style={{ transform: on ? "translateY(12px)" : undefined }}><path d="M44 72v72" stroke="#8a6a3a" strokeWidth="2" /><path d="m44 142 7 16H37z" fill="#c62d1b" stroke="#20160f" strokeWidth="2.5" /></g></svg></button>;
+}
+export function VisitingCard() {
+  const [back, set] = useState(false);
+  return <div className="[perspective:1200px]"><button onClick={() => { set(!back); feel("tag"); }} aria-label={back ? "Turn the card to the front" : "Turn the card over"} className="relative block aspect-[1.7] w-full max-w-md transition-transform duration-700 [transform-style:preserve-3d]" style={{ transform: back ? "rotateY(180deg)" : undefined }}>
+    <span className="absolute inset-0 flex flex-col justify-between rounded-lg bg-white p-6 text-left text-[#0f2529] shadow-[0_12px_24px_-8px_rgb(0_0_0/.5)] [backface-visibility:hidden]"><span className="flex items-start justify-between"><span><b className="font-sign block text-[1.9rem] leading-none font-normal">{d.name}</b><span className="mt-1 block font-semibold text-[#0a5f64]">{d.role}</span></span><Logo size={48} /></span><span className="leading-snug">{d.site.replace("https://", "")}<br />{d.email}<br />{d.place}</span></span>
+    <span className="slats absolute inset-0 grid place-items-center rounded-lg p-6 shadow-[0_12px_24px_-8px_rgb(0_0_0/.5)] [backface-visibility:hidden] [transform:rotateY(180deg)]"><span className="sign text-center text-[1.55rem] leading-snug">{d.quote}</span></span>
+  </button><div className="mt-4 flex flex-wrap gap-3"><button className="btn btn-plain btn-sm" onClick={() => void copy(d.email, "Email copied")}><Icon name="copy" size={18} />Copy email</button><p className="flex items-center gap-2 text-white">It is <Clock plain /> where I am</p></div></div>;
+}
