@@ -1,0 +1,3 @@
+import Page from "@/components/shell/Page"; import Stockroom from "@/components/shop/Stockroom"; import { meta } from "@/lib/seo"; import raw from "@/data/catalogue.json"; import type { Product } from "@/lib/types";
+export const metadata = { ...meta({ title: "Stockroom", description: "Edit the catalogue and export it.", path: "/stockroom" }), robots: { index: false, follow: false } };
+export default function Room() { return <Page title="The stockroom" intro="For the shopkeeper. Edit here, export the file, and replace data/catalogue.json with it. Nothing on the live shop changes until you do." trail={[["Stockroom", "/stockroom"]]}><Stockroom original={raw as Product[]} /></Page>; }
