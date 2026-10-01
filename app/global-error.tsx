@@ -1,0 +1,6 @@
+"use client";
+/** Only seen if the page frame itself fails, so it cannot lean on anything else */
+export default function GlobalError({ retry }: { error: Error; retry: () => void }) {
+  return <html lang="en"><body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", padding: 24, boxSizing: "border-box", fontFamily: "system-ui, sans-serif", color: "#fff", background: "repeating-linear-gradient(#0a5f64 0 20px, #07474b 20px 26px)" }}><title>The shutter is stuck | Sajilo Store</title>
+    <main style={{ background: "#fff", color: "#0f2529", padding: "28px 26px", borderRadius: 14, maxWidth: 420, boxShadow: "0 14px 30px rgb(0 0 0 / .4)" }}><h1 style={{ margin: 0, fontSize: 30, lineHeight: 1.15 }}>The shutter is stuck</h1><p style={{ fontSize: 18, lineHeight: 1.5 }}>The whole shop failed to open. Your jhola and khata are safe on this device.</p><button onClick={() => retry()} style={{ font: "700 17px system-ui", minHeight: 48, padding: "0 22px", border: 0, borderRadius: 10, background: "#ffc32b", color: "#2b1d00", cursor: "pointer" }}>Give it a shove</button> <a href="https://wa.me/9779811420975" style={{ marginLeft: 14, color: "#0a5f64", fontWeight: 700 }}>Message the shop</a></main></body></html>;
+}
