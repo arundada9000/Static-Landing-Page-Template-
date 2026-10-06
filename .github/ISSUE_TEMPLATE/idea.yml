@@ -1,0 +1,12 @@
+name: An idea
+description: Something the shop should have
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: What is awkward today }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What would help, description: "Bonus: which object in a real shop would it be?" }
+    validations: { required: true }

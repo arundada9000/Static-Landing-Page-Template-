@@ -1,0 +1,4 @@
+blank_issues_enabled: false
+contact_links:
+  - { name: Ask about an order, url: "https://wa.me/9779811420975", about: Orders are handled on WhatsApp, not here }
+  - { name: Report a security problem, url: "mailto:arunneupane0000@gmail.com", about: Please keep it private until it is fixed }

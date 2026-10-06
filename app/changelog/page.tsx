@@ -1,0 +1,3 @@
+import { readFileSync } from "node:fs"; import { join } from "node:path"; import Page from "@/components/shell/Page"; import Words from "@/components/shop/Words"; import { meta } from "@/lib/seo";
+export const metadata = meta({ title: "What changed", description: "Every version of Sajilo Store and what was added, fixed or thrown out.", path: "/changelog" });
+export default function Changelog() { const md = readFileSync(join(process.cwd(), "CHANGELOG.md"), "utf8").replace(/\r/g, ""); return <Page title="What changed" intro="Kept because the shop is never quite finished." trail={[["What changed", "/changelog"]]} narrow><Words md={md.slice(md.indexOf("\n## "))} /></Page>; }

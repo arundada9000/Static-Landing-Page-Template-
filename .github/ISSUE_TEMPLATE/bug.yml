@@ -1,0 +1,16 @@
+name: Something is broken
+description: A shelf fell, a tag is wrong, a button does nothing
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: And what you expected instead }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: How to make it happen again, placeholder: "1. Open /shop\n2. Press ..." }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Device and browser, placeholder: Android 15, Chrome 143 }
+    validations: { required: true }
