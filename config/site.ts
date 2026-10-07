@@ -14,7 +14,8 @@ export const siteConfig = {
    * Vercel's own variable prefers any custom domain attached to the project.
    */
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://static-landing-page-template.vercel.app").replace(/\/$/, ""),
-  googleVerification: "pCI23x8QkqEkm14y5vcYidDqNBFz646fRm5d15_hts4",
+  /** One for each Google account that looks after the site in Search Console */
+  googleVerification: ["y_iQncnrIS7Nycs-SFAgvF9aPPyozMkTeJhrDnmS2R0", "pCI23x8QkqEkm14y5vcYidDqNBFz646fRm5d15_hts4"],
   repo: "https://github.com/arundada9000/Static-Landing-Page-Template-",
 
   contact: {
