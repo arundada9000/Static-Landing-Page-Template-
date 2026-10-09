@@ -17,5 +17,6 @@ await all(pages, 12, async (p) => {
 for (const x of ["/robots.txt", "/llms.txt", "/llms-full.txt", "/feed.xml", "/manifest.webmanifest", "/sw.js", "/og.png", "/items.json", "/favicon.ico"]) links.set(x, "site files");
 const mani = await (await get("/manifest.webmanifest")).json(); for (const i of [...mani.icons, ...mani.screenshots, ...mani.shortcuts.flatMap((s) => s.icons)]) links.set(i.src, "manifest");
 await all(links, 12, async ([l, from]) => { const r = await get(l); await r.arrayBuffer(); if (r.status >= 400) bad.push(`${from}  links to ${l}, which is ${r.status}`); });
+for (const f of ["/sitemap.xml", "/feed.xml"]) if (/&(?!amp;|lt;|gt;|quot;|apos;|#)/.test(await (await get(f)).text())) bad.push(`${f} has a bare &, so search engines cannot read it`);
 if ((await get("/no-such-page")).status !== 404) bad.push("missing pages do not answer 404");
 console.log(`${pages.length} pages and ${links.size} addresses checked, ${bad.length} problems`); if (bad.length) { console.log(bad.slice(0, 60).join("\n")); process.exit(1); }
